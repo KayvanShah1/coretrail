@@ -10,7 +10,7 @@ permalink: /sitemap.xml
   {% assign extension = item.url | split: '.' | last %}
   {% if route_end == '/' or extension == 'html' %}
   {% unless item.url contains '.json' or item.url contains '.xml' or item.url == '/404.html' or item.sitemap == false or item.noindex == true %}
-  <url><loc>{{ item.url | absolute_url }}</loc></url>
+  <url><loc>{{ item.url | absolute_url | xml_escape }}</loc></url>
   {% endunless %}
   {% endif %}
 {% endfor %}
