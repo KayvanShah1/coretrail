@@ -27,4 +27,8 @@ Model vertices as the states whose future behavior you need to describe. A verte
 <li><a href="{{ '/dsa/graphs/topological-order/' | relative_url }}">Topological order &amp; directed cycles</a><span>Use prerequisite counts to build an order or detect a cycle.</span></li>
 <li><a href="{{ '/dsa/graphs/all-shortest-paths/' | relative_url }}">BFS parents &amp; DFS path recovery</a><span>Keep every predecessor from the preceding shortest layer.</span></li>
 <li><a href="{{ '/dsa/graphs/expanded-state/' | relative_url }}">Shortest paths with an edge limit</a><span>Track remaining options alongside arrival cost.</span></li>
+<li><a href="{{ '/dsa/graphs/grid-frontiers-and-coloring/' | relative_url }}">Grid frontiers &amp; bipartite coloring</a><span>Seed multiple origins and keep color state per vertex.</span></li>
+<li><a href="{{ '/dsa/graphs/union-find-and-mst/' | relative_url }}">Union-find &amp; minimum spanning trees</a><span>Join components and choose edges by the cut they cross.</span></li>
+<li><a href="{{ '/dsa/graphs/negative-edges-and-dependencies/' | relative_url }}">Negative edges &amp; dependency graphs</a><span>Use Bellman–Ford and derive ordering edges from adjacent evidence.</span></li>
+<li><a href="{{ '/dsa/graphs/eulerian-itinerary/' | relative_url }}">Eulerian itinerary &amp; lexical heaps</a><span>Consume all tickets and commit airports in reverse postorder.</span></li>
 </ul>

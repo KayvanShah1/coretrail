@@ -20,8 +20,8 @@ aliases: [DSA interview guide, algorithm patterns]
     >
   </p>
   <p class="overview-intro">
-    Work from input and output contracts to scans, binary search, and graph traversals. The lessons
-    include Python templates, expected results, and small inputs that expose common mistakes.
+    Work from input and output contracts through sequence scans, search, trees, graphs, and dynamic programming.
+    Each chapter connects Python templates with sample outputs, constraints, and counterexamples.
   </p>
   <div class="learning-route">
     <a class="route-link" href="{{ '/dsa/foundations/problem-contracts/' | relative_url }}">
@@ -44,19 +44,20 @@ aliases: [DSA interview guide, algorithm patterns]
       <a href="{{ '/dsa/foundations/overview/' | relative_url }}">Build problem-solving fluency</a>
       <span>
         Define what to return, use <a href="{{ '/dsa/sequences/overview/' | relative_url }}">sequence scans</a>,
-        then move to <a href="{{ '/dsa/search/overview/' | relative_url }}">search</a> and
-        <a href="{{ '/dsa/graphs/overview/' | relative_url }}">graph traversal</a>.
+        then move to <a href="{{ '/dsa/trees/overview/' | relative_url }}">trees</a>,
+        <a href="{{ '/dsa/graphs/overview/' | relative_url }}">graphs</a>, and
+        <a href="{{ '/dsa/dynamic-programming/overview/' | relative_url }}">dynamic programming</a>.
       </span>
     </li>
     <li>
       <a href="{{ '/dsa/practice/pattern-map/' | relative_url }}">Prepare for interviews</a>
       <span>
-        Recall a technique from the prompt, then attempt the
-        <a href="{{ '/dsa/practice/revision-drills/' | relative_url }}">mixed revision drills</a>.
+        Use the <a href="{{ '/dsa/practice/coverage-map/' | relative_url }}">topic map</a> or work through
+        the <a href="{{ '/dsa/practice/variant-revision/' | relative_url }}">variant revision trail</a>.
       </span>
     </li>
     <li>
-      <a href="{{ '/dsa/foundations/diagnose-a-solution/' | relative_url }}">Diagnose a solution</a>
+      <a href="{{ '/dsa/diagnosis/overview/' | relative_url }}">Diagnose a solution</a>
       <span>
         Find a small counterexample, check it against a reference, and measure which operation repeats.
       </span>

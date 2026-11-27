@@ -18,6 +18,16 @@ const cases = [
     text: 'Dijkstra',
   },
   {
+    name: 'dsa-coverage-map',
+    route: '/coretrail/dsa/practice/coverage-map/',
+    text: 'Practical Python and advanced revision',
+  },
+  {
+    name: 'dsa-interval-dp',
+    route: '/coretrail/dsa/dynamic-programming/interval-and-game-dp/',
+    text: 'Stone Game II',
+  },
+  {
     name: 'point-in-time',
     route: '/coretrail/ml/features/point-in-time-features/',
     text: 'availability leakage',
@@ -972,6 +982,14 @@ try {
     (await practice.locator('.practice-count').innerText()) !== '2 problems'
   ) {
     throw new Error('DSA topic and level filters did not narrow the problem index');
+  }
+  await practice.locator('select[data-field="topic"]').selectOption('dp');
+  await practice.locator('select[data-field="level"]').selectOption('advanced');
+  if (
+    (await practice.locator('.practice-item:visible').count()) !== 2 ||
+    !(await practice.getByRole('link', { name: 'Two strict stock trades' }).isVisible())
+  ) {
+    throw new Error('DSA advanced DP filters did not surface the revision problems');
   }
   outcomes.push({ name: 'dsa-practice-filters', errors: [] });
   await practice.close();

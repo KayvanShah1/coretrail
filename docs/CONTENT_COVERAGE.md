@@ -171,10 +171,21 @@ The [content ownership map](CONTENT_OWNERSHIP.md) records canonical explanations
 
 ## DSA handbook
 
-- [Foundations](../app/subjects/collections/_dsa/foundations/overview.md): problem contracts, invariants, complexity, and diagnosis.
-- [Sequences, hashing & matrices](../app/subjects/collections/_dsa/sequences/overview.md): hashing, run scans, two pointers, sliding windows, prefix sums, and spiral boundaries.
-- [Binary search & monotone decisions](../app/subjects/collections/_dsa/search/overview.md): boundaries, answer-space search, unknown bounds, precision, rotation, peaks, and sorted-matrix selection.
-- [Graphs & grids](../app/subjects/collections/_dsa/graphs/overview.md): traversal, components, topological order, weighted frontiers, all shortest paths, and edge budgets.
-- [Practice & revision](../app/subjects/collections/_dsa/practice/overview.md): pattern map, mixed drills, and a filterable worked problem index.
+The [coverage and practice map](../app/subjects/collections/_dsa/practice/coverage-map.md) links the 18 NeetCode 150 topic families to CoreTrail pages. The practical Python route covers keyed aggregation, snapshot reconciliation, nested inputs, text parsing, streaming state, and interval sweeps. The [variant revision trail](../app/subjects/collections/_dsa/practice/variant-revision.md) links follow-up prompts to runnable templates and diagnosis labs.
 
-Later chapters cover the Python toolkit, sorting and selection, linear structures, recursive search, trees, greedy algorithms, dynamic programming, range queries, math and strings, composed patterns, and deeper diagnosis labs.
+- [Foundations](../app/subjects/collections/_dsa/foundations/overview.md): Specify the result, reason about correctness, and estimate the work.
+- [Python for coding interviews](../app/subjects/collections/_dsa/python/overview.md): Choose containers, order records, and process keyed or nested input.
+- [Sequences, hashing & matrices](../app/subjects/collections/_dsa/sequences/overview.md): Scan, count, maintain a window, and traverse a grid.
+- [Sorting, selection & ranking](../app/subjects/collections/_dsa/sorting-selection/overview.md): Merge sorted inputs, partition around a pivot, and use stable tie keys.
+- [Binary search & monotone decisions](../app/subjects/collections/_dsa/search/overview.md): Find boundaries, test feasibility, and search unknown bounds.
+- [Linked lists, stacks, queues & heaps](../app/subjects/collections/_dsa/linear-structures/overview.md): Rewire pointers, manage monotonic state, and rank streaming candidates.
+- [Recursion, backtracking & divide and conquer](../app/subjects/collections/_dsa/recursive-search/overview.md): Restore path state, prune duplicates, and memoize recurring work.
+- [Trees & tries](../app/subjects/collections/_dsa/trees/overview.md): Traverse by depth, propagate subtree state, and index prefixes.
+- [Graphs & grids](../app/subjects/collections/_dsa/graphs/overview.md): Traverse dependencies, choose weighted frontiers, and connect components.
+- [Greedy algorithms, intervals & sweeps](../app/subjects/collections/_dsa/greedy-intervals/overview.md): Prove local decisions, merge ranges, and count active work.
+- [Dynamic programming](../app/subjects/collections/_dsa/dynamic-programming/overview.md): Write recurrences, choose loop order, and recover outputs.
+- [Range queries & online updates](../app/subjects/collections/_dsa/range-queries/overview.md): Use prefix state, Fenwick counts, and ordered segment merges.
+- [Math, geometry, bits & strings](../app/subjects/collections/_dsa/math-bits-strings/overview.md): Use arithmetic, coordinate transforms, masks, and matching prefixes.
+- [Interview patterns & combinations](../app/subjects/collections/_dsa/patterns/overview.md): Adapt a template when a constraint changes and solve practical Python prompts.
+- [Complexity & diagnosis labs](../app/subjects/collections/_dsa/diagnosis/overview.md): Reproduce a failure, compare work, and trace memory.
+- [Practice & revision](../app/subjects/collections/_dsa/practice/overview.md): Choose a problem or walk through comparisons from the revision trail.
