@@ -1,13 +1,85 @@
 ---
-layout: subject
-title: DSA
+layout: default
+title: Data Structures & Algorithms handbook
 subject: dsa
 permalink: /dsa/
-description: Algorithms, data structures, and problem solving.
+description: A Python handbook for learning algorithms, choosing interview patterns, and diagnosing slow or incorrect solutions.
+keywords: [DSA, algorithms, Python, coding interviews, algorithm complexity]
+aliases: [DSA interview guide, algorithm patterns]
 ---
+<div class="breadcrumb"><span>DSA handbook</span></div>
+<header class="article-header">
+  <h1>Data structures &amp; algorithms</h1>
+  <p class="lead">Choose an algorithm from the constraints, then explain why it works.</p>
+</header>
 
-## Start with the problem shape
+<article class="prose">
+  <p>
+    <a class="text-icon" href="{{ '/' | relative_url }}">
+      {%- include icons/arrow-left.html %} All CoreTrail subjects</a
+    >
+  </p>
+  <p class="overview-intro">
+    Work from input and output contracts to scans, binary search, and graph traversals. The lessons
+    include Python templates, expected results, and small inputs that expose common mistakes.
+  </p>
+  <div class="learning-route">
+    <a class="route-link" href="{{ '/dsa/foundations/problem-contracts/' | relative_url }}">
+      <strong class="text-icon">Start with the basics {% include icons/arrow-right.html %}</strong>
+      <p>State the contract and derive the cost of your solution.</p>
+    </a>
+    <a class="route-link" href="{{ '/dsa/graphs/shortest-path-frontiers/' | relative_url }}">
+      <strong class="text-icon">Compare graph frontiers {% include icons/arrow-right.html %}</strong>
+      <p>Use a queue, deque, or heap according to the edge costs.</p>
+    </a>
+    <a class="route-link" href="{{ '/dsa/practice/revision-drills/' | relative_url }}">
+      <strong class="text-icon">Work through problems {% include icons/arrow-right.html %}</strong>
+      <p>Choose a technique, then reveal the reasoning and expected output.</p>
+    </a>
+  </div>
 
-The planned path covers arrays, strings, hashing, two pointers, sliding windows, trees, graphs, heaps, and dynamic programming. Each topic will connect a problem constraint to an algorithm, complexity analysis, and edge-case tests.
+  <h2 id="learning-paths">Choose a learning path</h2>
+  <ul class="topic-list">
+    <li>
+      <a href="{{ '/dsa/foundations/overview/' | relative_url }}">Build problem-solving fluency</a>
+      <span>
+        Define what to return, use <a href="{{ '/dsa/sequences/overview/' | relative_url }}">sequence scans</a>,
+        then move to <a href="{{ '/dsa/search/overview/' | relative_url }}">search</a> and
+        <a href="{{ '/dsa/graphs/overview/' | relative_url }}">graph traversal</a>.
+      </span>
+    </li>
+    <li>
+      <a href="{{ '/dsa/practice/pattern-map/' | relative_url }}">Prepare for interviews</a>
+      <span>
+        Recall a technique from the prompt, then attempt the
+        <a href="{{ '/dsa/practice/revision-drills/' | relative_url }}">mixed revision drills</a>.
+      </span>
+    </li>
+    <li>
+      <a href="{{ '/dsa/foundations/diagnose-a-solution/' | relative_url }}">Diagnose a solution</a>
+      <span>
+        Find a small counterexample, check it against a reference, and measure which operation repeats.
+      </span>
+    </li>
+  </ul>
 
-Until lessons are available, there are no DSA exercises to complete here.
+  <h2 id="chapters">Explore the chapters</h2>
+  <div class="chapter-index">
+    {% for chapter in site.data.chapters.dsa -%}
+      {%- assign topics = site.dsa
+        | where: 'chapter', chapter.id
+        | where_exp: 'item', 'item.order > 0'
+      -%}
+      <a
+        class="chapter-row"
+        href="{{ '/dsa/' | append: chapter.id | append: '/overview/' | relative_url }}"
+        ><span class="chapter-number" aria-hidden="true">{% include icons/arrow-right.html %}</span>
+        <div>
+          <strong>{{ chapter.title }}</strong>
+          <p>{{ chapter.description }}</p>
+        </div>
+        <span class="count">{{ topics.size }} topics</span></a
+      >
+    {%- endfor %}
+  </div>
+</article>

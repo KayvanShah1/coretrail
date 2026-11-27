@@ -155,7 +155,7 @@ PostgreSQL query results are checked with deterministic fixtures. Native Postgre
 - [AI Engineering](../app/subjects/ai-engineering/index.md): inference, serving, deployment, retrieval, agents, evaluation and production operations.
 - [Infrastructure & DevOps](../app/subjects/infrastructure/index.md): containers, Kubernetes, scaling, cloud architecture and observability.
 - [System Design](../app/subjects/systems/index.md).
-- [DSA](../app/subjects/dsa/index.md).
+- [DSA](../app/subjects/dsa/index.md): algorithms, complexity, pattern selection, and interview practice in Python.
 
 See the [October interview-content audit](INTERVIEW_CONTENT_AUDIT_2026_10.md) for the source-to-chapter mapping, substantive corrections and verification scope.
 
@@ -168,3 +168,13 @@ Two dedicated chapters cover [data modelling and transactions](../app/subjects/c
 Five focused references now cover lake/warehouse design, partitioning and file sizing, query-plan evidence, transformation-tool selection and workload-based database selection. Kimball, Inmon and medallion have explicit diagrams alongside the existing Data Vault, Lambda, Kappa and hybrid diagrams.
 
 The [content ownership map](CONTENT_OWNERSHIP.md) records canonical explanations and applied-page scope. Overlapping introductions were consolidated, One Big Table moved to modelling, and the sitemap now includes Data Engineering alongside the other collections. Retired pages and their internal references were removed directly.
+
+## DSA handbook
+
+- [Foundations](../app/subjects/collections/_dsa/foundations/overview.md): problem contracts, invariants, complexity, and diagnosis.
+- [Sequences, hashing & matrices](../app/subjects/collections/_dsa/sequences/overview.md): hashing, run scans, two pointers, sliding windows, prefix sums, and spiral boundaries.
+- [Binary search & monotone decisions](../app/subjects/collections/_dsa/search/overview.md): boundaries, answer-space search, unknown bounds, precision, rotation, peaks, and sorted-matrix selection.
+- [Graphs & grids](../app/subjects/collections/_dsa/graphs/overview.md): traversal, components, topological order, weighted frontiers, all shortest paths, and edge budgets.
+- [Practice & revision](../app/subjects/collections/_dsa/practice/overview.md): pattern map, mixed drills, and a filterable worked problem index.
+
+Later chapters cover the Python toolkit, sorting and selection, linear structures, recursive search, trees, greedy algorithms, dynamic programming, range queries, math and strings, composed patterns, and deeper diagnosis labs.

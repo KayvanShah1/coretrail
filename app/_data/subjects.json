@@ -50,7 +50,8 @@
     "id": "dsa",
     "title": "DSA",
     "url": "/dsa/",
-    "status": "Planned",
-    "description": "Algorithms, data structures, and problem solving."
+    "status": "Available",
+    "description": "Python algorithms, problem-solving patterns, and interview practice.",
+    "collection": "dsa"
   }
 ]

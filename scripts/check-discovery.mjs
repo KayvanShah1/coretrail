@@ -53,6 +53,21 @@ assert.ok(
   'Data Engineering lessons must be discoverable',
 );
 
+const dsaIndex = searchPages.filter((entry) => entry.subject === 'dsa');
+const dsaRoutes = [
+  '/dsa/',
+  '/dsa/foundations/problem-contracts/',
+  '/dsa/graphs/shortest-path-frontiers/',
+  '/dsa/practice/revision-drills/',
+];
+for (const route of dsaRoutes) {
+  assert.ok(
+    dsaIndex.some((entry) => entry.url === base + route),
+    `DSA search result: ${route}`,
+  );
+  assert.ok(locations.includes(origin + base + route), `DSA sitemap URL: ${route}`);
+}
+
 const notFound = fs.readFileSync(path.join(output, '404.html'), 'utf8');
 assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
 console.log(

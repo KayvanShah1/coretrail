@@ -17,7 +17,6 @@ const urls = new Set(
   ),
 );
 urls.add('/sql/');
-urls.add('/dsa/');
 urls.add('/');
 
 const sequences = new Set();
@@ -67,6 +66,7 @@ const publishedCollections = [
   { id: 'ml', dir: `${collectionRoot}/_ml`, prefix: '/ml/' },
   { id: 'ai-engineering', dir: `${collectionRoot}/_ai`, prefix: '/ai-engineering/' },
   { id: 'infrastructure', dir: `${collectionRoot}/_infra`, prefix: '/infrastructure/' },
+  { id: 'dsa', dir: `${collectionRoot}/_dsa`, prefix: '/dsa/' },
 ];
 const publishedPages = [];
 

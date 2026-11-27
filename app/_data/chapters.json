@@ -213,5 +213,32 @@
       "title": "Reliability & operations",
       "description": "Quality, schema evolution, data contracts, reconciliation and recovery."
     }
+  ],
+  "dsa": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "description": "Specify the result, reason about correctness, and estimate the work."
+    },
+    {
+      "id": "sequences",
+      "title": "Sequences, hashing & matrices",
+      "description": "Scan, count, maintain a window, and traverse a grid."
+    },
+    {
+      "id": "search",
+      "title": "Binary search & monotone decisions",
+      "description": "Find boundaries, test feasibility, and search unknown bounds."
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs & grids",
+      "description": "Traverse dependencies and choose a frontier from edge costs."
+    },
+    {
+      "id": "practice",
+      "title": "Practice & revision",
+      "description": "Recognize patterns, trace a failure, and solve problems from memory."
+    }
   ]
 }

@@ -8,6 +8,16 @@ const root = resolve('_site');
 const evidence = resolve('test-results/browser-qa');
 const cases = [
   {
+    name: 'dsa-handbook',
+    route: '/coretrail/dsa/',
+    text: 'Choose a learning path',
+  },
+  {
+    name: 'dsa-shortest-paths',
+    route: '/coretrail/dsa/graphs/shortest-path-frontiers/',
+    text: 'Dijkstra',
+  },
+  {
     name: 'point-in-time',
     route: '/coretrail/ml/features/point-in-time-features/',
     text: 'availability leakage',
