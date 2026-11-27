@@ -940,17 +940,41 @@ try {
   outcomes.push({ name: 'mobile-diagram-keyboard-scroll', errors: [] });
   await diagramPage.close();
 
-  const page = await browser.newPage();
-  await page.goto(origin + cases[0].route);
-  const next = page.locator('.lesson-pagination a.next');
-  if ((await next.count()) === 0) throw new Error('Missing Next lesson navigation');
-  await next.click();
-  const navigated = new URL(page.url()).pathname;
-  if (navigated === cases[0].route || !navigated.startsWith('/coretrail/ml/')) {
-    throw new Error('Next lesson navigation did not reach ML route: ' + navigated);
+  for (const navigation of [
+    { name: 'lesson-navigation', caseName: 'point-in-time', prefix: '/coretrail/ml/' },
+    {
+      name: 'dsa-lesson-navigation',
+      caseName: 'dsa-shortest-paths',
+      prefix: '/coretrail/dsa/',
+    },
+  ]) {
+    const start = cases.find((test) => test.name === navigation.caseName);
+    const page = await browser.newPage();
+    await page.goto(origin + start.route);
+    const next = page.locator('.lesson-pagination a.next');
+    if ((await next.count()) === 0)
+      throw new Error('Missing Next lesson navigation: ' + start.route);
+    await next.click();
+    const navigated = new URL(page.url()).pathname;
+    if (navigated === start.route || !navigated.startsWith(navigation.prefix)) {
+      throw new Error('Next lesson navigation reached an unexpected route: ' + navigated);
+    }
+    outcomes.push({ name: navigation.name, route: navigated, errors: [] });
+    await page.close();
   }
-  outcomes.push({ name: 'lesson-navigation', route: navigated, errors: [] });
-  await page.close();
+
+  const practice = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await practice.goto(origin + '/coretrail/dsa/practice/problem-index/');
+  await practice.locator('select[data-field="topic"]').selectOption('graphs');
+  await practice.locator('select[data-field="level"]').selectOption('intermediate');
+  if (
+    (await practice.locator('.practice-item:visible').count()) !== 2 ||
+    (await practice.locator('.practice-count').innerText()) !== '2 problems'
+  ) {
+    throw new Error('DSA topic and level filters did not narrow the problem index');
+  }
+  outcomes.push({ name: 'dsa-practice-filters', errors: [] });
+  await practice.close();
 } finally {
   await browser?.close();
   await new Promise((close) => server.close(close));
