@@ -23,4 +23,5 @@ A tree call can pass a bound downward, return a summary upward, or maintain a pa
 <li><a href="{{ '/dsa/trees/traversals/' | relative_url }}">Tree traversal templates</a><span>Choose preorder, inorder, postorder, or level order.</span></li>
 <li><a href="{{ '/dsa/trees/subtree-state-and-bst/' | relative_url }}">Subtree state, LCA &amp; BST bounds</a><span>Separate what a recursive call returns from what the answer needs.</span></li>
 <li><a href="{{ '/dsa/trees/construction-and-tries/' | relative_url }}">Tree construction &amp; prefix tries</a><span>Rebuild a tree by indexed boundaries and share dictionary work across prefixes.</span></li>
+<li><a href="{{ '/dsa/trees/element-symbol-segmentation/' | relative_url }}">Segment words into element symbols</a><span>Reuse a trie across a batch and recover every viable decomposition.</span></li>
 </ul>

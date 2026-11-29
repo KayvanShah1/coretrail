@@ -41,3 +41,5 @@ def insert_closed(intervals, new_interval):
 ```
 
 Inserting `[2, 5]` into `[[1, 2], [4, 6], [8, 9]]` returns `[[1, 6], [8, 9]]`. The middle loop compares against the **current** merged end, which can grow. Arbitrary merge takes O(n log n) time and O(n) extra space for a sorted copy. Insertion into an already sorted disjoint list takes O(n) time and O(1) working space beyond the returned list.
+
+Use [interval subtraction]({{ '/dsa/greedy-intervals/interval-subtraction/' | relative_url }}) to keep the portions that remain after removing cuts.

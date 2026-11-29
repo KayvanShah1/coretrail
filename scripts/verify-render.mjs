@@ -13,6 +13,11 @@ const cases = [
     text: 'Choose a learning path',
   },
   {
+    name: 'dsa-pattern-spotter',
+    route: '/coretrail/dsa/practice/pattern-spotter/',
+    text: 'Spot the constraint',
+  },
+  {
     name: 'dsa-complexity',
     route: '/coretrail/dsa/foundations/complexity/',
     text: 'Algorithms by pattern',
@@ -632,6 +637,19 @@ try {
       const content = await page.locator('main').innerText();
       if (!content.toLowerCase().includes(test.text.toLowerCase())) {
         errors.push('Text missing: ' + test.text);
+      }
+      if (test.name === 'dsa-pattern-spotter') {
+        const drills = page.locator('main article.prose details');
+        if ((await drills.count()) !== 8) {
+          errors.push('Expected eight Pattern Spotter reveal panels');
+        } else {
+          const reveal = drills.first().locator('summary');
+          const answer = drills.first().locator('strong').first();
+          if (await answer.isVisible()) errors.push('Pattern Spotter answer starts open');
+          await reveal.click();
+          if (!(await answer.isVisible())) errors.push('Pattern Spotter answer did not open');
+          await reveal.click();
+        }
       }
       if (test.name === 'dsa-complexity') {
         const headers = await page.locator('main .prose table th:first-child').allTextContents();

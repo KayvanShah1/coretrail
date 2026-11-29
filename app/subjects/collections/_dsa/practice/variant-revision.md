@@ -23,6 +23,10 @@ For each pair, first recall the original invariant. Then say what state, update 
 | Find the longest run once | Return a fresh answer after each character replacement, and specify what a left/right merge needs. | [Segment tree]({{ '/dsa/range-queries/segment-tree-runs/' | relative_url }}) |
 | Memoize DFS with the entire chosen subset | Count subsets with prohibited pair differences using independent remainder groups and a weighted take/skip recurrence. | [Conflict chains]({{ '/dsa/dynamic-programming/chain-counting/' | relative_url }}) |
 | Use a fixed search interval | The upper bound is unknown and the answer is real. State bracketing, tolerance, and predicate cost in order. | [Unknown bounds and precision]({{ '/dsa/search/unknown-bounds-and-precision/' | relative_url }}) |
+| Find a feasible real height | Return the lowest balancing height when a gap holds the exact target. Use edge events and interpolation when the range is huge. | [Equal-area cut]({{ '/dsa/search/equal-area-cut/' | relative_url }}) |
+| Allocate rooms from sorted starts | Count all overlapping pairs as well. Test whether two intervals can touch and still overlap. | [Overlap counts]({{ '/dsa/greedy-intervals/overlap-counting/' | relative_url }}) |
+| Subtract one range | A single cut now extends through several base ranges. Preserve its pointer across ranges. | [Interval subtraction]({{ '/dsa/greedy-intervals/interval-subtraction/' | relative_url }}) |
+| Segment one word | Reuse the symbol index across many words and return every viable decomposition. | [Symbol segmentation]({{ '/dsa/trees/element-symbol-segmentation/' | relative_url }}) |
 
 ## Three quick checks
 

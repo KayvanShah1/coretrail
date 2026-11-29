@@ -40,3 +40,5 @@ def minimum_rooms(intervals):
 For `[(1, 3), (2, 4), (3, 5)]`, both functions return 2. The second heap represents all rooms allocated so far, including idle rooms still carrying their previous finish time. Reuse the earliest one or allocate another. If the requirement is to track only **currently active** meetings, pop every finished meeting and take the maximum heap size over time.
 
 Sorting gives O(n log n) time and O(n) extra space. Given a stream already ordered by start, heap room allocation costs O(n log(P + 1)) time and O(P) space for peak rooms P.
+
+Use [overlap counts]({{ '/dsa/greedy-intervals/overlap-counting/' | relative_url }}) to see how touching endpoints and pair counts change the heap.

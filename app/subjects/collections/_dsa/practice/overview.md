@@ -14,6 +14,7 @@ A problem statement rarely names the right algorithm. Start by writing a small i
 ## Pick a practice mode
 
 <ul class="topic-list">
+<li><a href="{{ '/dsa/practice/pattern-spotter/' | relative_url }}">Pattern Spotter</a><span>Choose from the constraints before revealing the technique.</span></li>
 <li><a href="{{ '/dsa/practice/pattern-map/' | relative_url }}">Choose the right technique</a><span>Match the problem signal to an invariant and a Python template.</span></li>
 <li><a href="{{ '/dsa/foundations/complexity/' | relative_url }}">Big-O reference tables</a><span>Look up time, space, and the assumptions that change the bound.</span></li>
 <li><a href="{{ '/dsa/practice/revision-drills/' | relative_url }}">30-minute revision drills</a><span>Attempt mixed prompts, then reveal hints and expected results.</span></li>

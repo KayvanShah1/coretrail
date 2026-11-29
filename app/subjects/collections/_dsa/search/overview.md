@@ -27,4 +27,5 @@ Binary search removes part of a space when one observation rules that part out. 
 <li><a href="{{ '/dsa/search/unknown-bounds-and-precision/' | relative_url }}">Unknown bounds &amp; continuous bisection</a><span>Bracket the boundary, then choose integer termination or real precision.</span></li>
 <li><a href="{{ '/dsa/search/rotated-arrays-and-peaks/' | relative_url }}">Rotated arrays &amp; peaks</a><span>Use one sorted half or a local slope to eliminate candidates.</span></li>
 <li><a href="{{ '/dsa/search/sorted-matrix-selection/' | relative_url }}">Kth value in a sorted matrix</a><span>Compare staircase rank counting with a heap merge.</span></li>
+<li><a href="{{ '/dsa/search/equal-area-cut/' | relative_url }}">Horizontal equal-area cut</a><span>Compare precision-based bisection with an exact edge sweep.</span></li>
 </ul>

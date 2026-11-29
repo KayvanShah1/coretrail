@@ -73,3 +73,5 @@ def first_true_real_with_cap(ok, cap, tolerance):
 ```
 
 Use O(1 + log₂(max(1, cap))) bracketing checks in the worst case, plus the bisection checks when a feasible bracket is found. An early success uses only the probes up to that bracket.
+
+Use [horizontal equal-area cut]({{ '/dsa/search/equal-area-cut/' | relative_url }}) to compare epsilon bisection with an exact edge sweep.

@@ -171,7 +171,7 @@ The [content ownership map](CONTENT_OWNERSHIP.md) records canonical explanations
 
 ## DSA handbook
 
-The [coverage and practice map](../app/subjects/collections/_dsa/practice/coverage-map.md) links the 18 NeetCode 150 topic families to CoreTrail pages. The practical Python route covers keyed aggregation, snapshot reconciliation, nested inputs, text parsing, streaming state, and interval sweeps. The [variant revision trail](../app/subjects/collections/_dsa/practice/variant-revision.md) links follow-up prompts to runnable templates and diagnosis labs.
+The [coverage and practice map](../app/subjects/collections/_dsa/practice/coverage-map.md) links the 18 NeetCode 150 topic families to CoreTrail pages. The practical Python route covers keyed aggregation, snapshot reconciliation, nested inputs, text parsing, streaming state, and interval sweeps. The [variant revision trail](../app/subjects/collections/_dsa/practice/variant-revision.md) links follow-up prompts to runnable templates and diagnosis labs. [Pattern Spotter](../app/subjects/collections/_dsa/practice/pattern-spotter.md) adds original blind prompts, revealable explanations, and a decision table backed by official practice and course references.
 
 - [Foundations](../app/subjects/collections/_dsa/foundations/overview.md): Specify the result, reason about correctness, and estimate the work.
 - [Python for coding interviews](../app/subjects/collections/_dsa/python/overview.md): Choose containers, order records, and process keyed or nested input.

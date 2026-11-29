@@ -23,4 +23,6 @@ A greedy choice needs a reason it can safely replace or extend a candidate solut
 <li><a href="{{ '/dsa/greedy-intervals/greedy-invariants/' | relative_url }}">Greedy reach &amp; exchange arguments</a><span>Prove a choice preserves a best solution.</span></li>
 <li><a href="{{ '/dsa/greedy-intervals/merge-and-insert/' | relative_url }}">Merge &amp; insert intervals</a><span>Write the endpoint rule before changing the last interval.</span></li>
 <li><a href="{{ '/dsa/greedy-intervals/sweep-and-room-assignment/' | relative_url }}">Sweep lines &amp; meeting rooms</a><span>Track active jobs or assign reusable resources.</span></li>
+<li><a href="{{ '/dsa/greedy-intervals/overlap-counting/' | relative_url }}">Count overlapping intervals</a><span>Treat touching endpoints explicitly when counting pairs and peak concurrency.</span></li>
+<li><a href="{{ '/dsa/greedy-intervals/interval-subtraction/' | relative_url }}">Subtract one interval list from another</a><span>Carry a cut forward across sorted base ranges.</span></li>
 </ul>

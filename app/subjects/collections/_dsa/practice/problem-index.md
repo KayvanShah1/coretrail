@@ -44,4 +44,9 @@ Pick a prompt, state the expected output on a small case, and explain why one st
 <div class="practice-item" data-topic="python" data-level="core"><h3><a href="{{ '/dsa/python/nested-and-streaming/' | relative_url }}">Flatten nested records</a></h3><p>Yield leaves with storage tied to depth.</p></div>
 <div class="practice-item" data-topic="python" data-level="intermediate"><h3><a href="{{ '/dsa/patterns/stream-and-event-patterns/' | relative_url }}">Sessionize an ordered stream</a></h3><p>Maintain timestamps independently for every key.</p></div>
 
+<div class="practice-item" data-topic="search" data-level="intermediate"><h3><a href="{{ '/dsa/search/equal-area-cut/' | relative_url }}">Find a balancing cut</a></h3><p>Return the lowest real height, then remove the coordinate range from the cost.</p></div>
+<div class="practice-item" data-topic="structures" data-level="intermediate"><h3><a href="{{ '/dsa/greedy-intervals/overlap-counting/' | relative_url }}">Count shared bookings</a></h3><p>Compare peak and pair counts with both endpoint rules.</p></div>
+<div class="practice-item" data-topic="structures" data-level="intermediate"><h3><a href="{{ '/dsa/greedy-intervals/interval-subtraction/' | relative_url }}">Remove maintenance windows</a></h3><p>Keep a cut active across disjoint base ranges.</p></div>
+<div class="practice-item" data-topic="recursion" data-level="intermediate"><h3><a href="{{ '/dsa/trees/element-symbol-segmentation/' | relative_url }}">Spell words with element symbols</a></h3><p>Build the trie once and reconstruct one or all answers.</p></div>
+
 For prompts that hide the technique, try the [mixed revision drills]({{ '/dsa/practice/revision-drills/' | relative_url }}).

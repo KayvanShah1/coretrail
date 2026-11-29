@@ -67,3 +67,5 @@ class WordTrie:
 ```
 
 Adding `"bad"` gives a match for `".ad"` and prefix `"ba"`, while full word `"ba"` fails. Insert and prefix lookup cost O(L), assuming expected constant-time dict operations. Wildcard cost follows the number of trie nodes and edge choices explored, with O(pattern length) stack space. In Word Search II, the trie restricts the [grid backtracking]({{ '/dsa/recursive-search/combinations-and-boards/' | relative_url }}) branch to prefixes shared by at least one target word.
+
+Use [element-symbol segmentation]({{ '/dsa/trees/element-symbol-segmentation/' | relative_url }}) to reuse the trie across words and recover viable decompositions.

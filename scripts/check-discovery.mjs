@@ -59,6 +59,11 @@ const dsaRoutes = [
   '/dsa/foundations/problem-contracts/',
   '/dsa/graphs/shortest-path-frontiers/',
   '/dsa/practice/revision-drills/',
+  '/dsa/practice/pattern-spotter/',
+  '/dsa/search/equal-area-cut/',
+  '/dsa/greedy-intervals/overlap-counting/',
+  '/dsa/greedy-intervals/interval-subtraction/',
+  '/dsa/trees/element-symbol-segmentation/',
 ];
 for (const route of dsaRoutes) {
   assert.ok(

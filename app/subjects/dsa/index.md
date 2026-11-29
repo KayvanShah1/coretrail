@@ -50,9 +50,9 @@ aliases: [DSA interview guide, algorithm patterns]
       </span>
     </li>
     <li>
-      <a href="{{ '/dsa/practice/pattern-map/' | relative_url }}">Prepare for interviews</a>
+      <a href="{{ '/dsa/practice/pattern-spotter/' | relative_url }}">Prepare for interviews</a>
       <span>
-        Use the <a href="{{ '/dsa/practice/coverage-map/' | relative_url }}">topic map</a> or work through
+        Try the blind prompts in Pattern Spotter, then work through
         the <a href="{{ '/dsa/practice/variant-revision/' | relative_url }}">variant revision trail</a>.
       </span>
     </li>

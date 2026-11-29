@@ -33,3 +33,5 @@ A problem's vocabulary suggests candidates. Its constraints determine whether th
 | “Each update can change an answer across two spans” | What summary can describe a run that crosses the split? | [Segment tree]({{ '/dsa/range-queries/segment-tree-runs/' | relative_url }}) |
 
 Open the [full topic map]({{ '/dsa/practice/coverage-map/' | relative_url }}) for a starting point across the handbook. Try the [revision drills]({{ '/dsa/practice/revision-drills/' | relative_url }}) with this table closed.
+
+Use [Pattern Spotter]({{ '/dsa/practice/pattern-spotter/' | relative_url }}) to choose the technique before revealing the answer.
