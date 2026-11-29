@@ -13,6 +13,11 @@ const cases = [
     text: 'Choose a learning path',
   },
   {
+    name: 'dsa-complexity',
+    route: '/coretrail/dsa/foundations/complexity/',
+    text: 'Algorithms by pattern',
+  },
+  {
     name: 'dsa-shortest-paths',
     route: '/coretrail/dsa/graphs/shortest-path-frontiers/',
     text: 'Dijkstra',
@@ -627,6 +632,12 @@ try {
       const content = await page.locator('main').innerText();
       if (!content.toLowerCase().includes(test.text.toLowerCase())) {
         errors.push('Text missing: ' + test.text);
+      }
+      if (test.name === 'dsa-complexity') {
+        const headers = await page.locator('main .prose table th:first-child').allTextContents();
+        for (const expected of ['Data structure', 'Sort or selection', 'Algorithm or pattern']) {
+          if (!headers.includes(expected)) errors.push('Missing complexity table: ' + expected);
+        }
       }
       if (test.math) {
         const count = await page.locator('.math-expression').count();

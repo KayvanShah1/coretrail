@@ -15,6 +15,7 @@ A problem statement rarely names the right algorithm. Start by writing a small i
 
 <ul class="topic-list">
 <li><a href="{{ '/dsa/practice/pattern-map/' | relative_url }}">Choose the right technique</a><span>Match the problem signal to an invariant and a Python template.</span></li>
+<li><a href="{{ '/dsa/foundations/complexity/' | relative_url }}">Big-O reference tables</a><span>Look up time, space, and the assumptions that change the bound.</span></li>
 <li><a href="{{ '/dsa/practice/revision-drills/' | relative_url }}">30-minute revision drills</a><span>Attempt mixed prompts, then reveal hints and expected results.</span></li>
 <li><a href="{{ '/dsa/practice/problem-index/' | relative_url }}">Practice problem index</a><span>Filter worked examples by topic and level.</span></li>
 <li><a href="{{ '/dsa/practice/coverage-map/' | relative_url }}">DSA coverage &amp; practice sources</a><span>Open a CoreTrail lesson for each major interview category or practical Python pattern.</span></li>

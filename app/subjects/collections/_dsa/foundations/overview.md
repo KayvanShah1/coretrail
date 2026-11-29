@@ -21,6 +21,6 @@ A solution starts with a contract. Decide which outputs count, whether the input
 
 <ul class="topic-list">
 <li><a href="{{ '/dsa/foundations/problem-contracts/' | relative_url }}">Problem contracts &amp; invariants</a><span>Resolve ties, index rules, and what one step preserves.</span></li>
-<li><a href="{{ '/dsa/foundations/complexity/' | relative_url }}">Time &amp; space complexity</a><span>Count work, live storage, and output separately.</span></li>
+<li><a href="{{ '/dsa/foundations/complexity/' | relative_url }}">Time &amp; space complexity</a><span>Look up Big‑O costs for data structures, sorts, and algorithm patterns.</span></li>
 <li><a href="{{ '/dsa/foundations/diagnose-a-solution/' | relative_url }}">Diagnose a solution</a><span>Use a reference result and an operation count to explain a failure.</span></li>
 </ul>
