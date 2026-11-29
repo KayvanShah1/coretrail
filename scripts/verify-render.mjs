@@ -1061,7 +1061,9 @@ try {
   await practice.locator('select[data-field="level"]').selectOption('advanced');
   if (
     (await practice.locator('.practice-item:visible').count()) !== 2 ||
-    !(await practice.getByRole('link', { name: 'Two strict stock trades' }).isVisible())
+    !(await practice
+      .locator('a[href$="/dynamic-programming/stock-trade-reconstruction/"]')
+      .isVisible())
   ) {
     throw new Error('DSA advanced DP filters did not surface the revision problems');
   }

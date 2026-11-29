@@ -10,7 +10,7 @@ interview_queries: ["when should I use BFS vs Dijkstra","how does 0-1 BFS work"]
 mermaid: true
 ---
 
-Use breadth-first search (BFS) when every edge costs the same. For weighted paths, choose a frontier by the edge costs.
+Use breadth-first search (BFS) for fewest moves. For weighted paths, choose a frontier by the edge costs.
 
 | Edge costs | Frontier | What goes next |
 |---|---|---|
