@@ -1062,7 +1062,7 @@ try {
   if (
     (await practice.locator('.practice-item:visible').count()) !== 2 ||
     !(await practice
-      .locator('a[href$="/dynamic-programming/stock-trade-reconstruction/"]')
+      .locator('.practice-item a[href$="/dynamic-programming/stock-trade-reconstruction/"]')
       .isVisible())
   ) {
     throw new Error('DSA advanced DP filters did not surface the revision problems');
