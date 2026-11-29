@@ -32,6 +32,9 @@ collections:
   infra:
     output: true
     permalink: /infrastructure/:path/
+  dsa:
+    output: true
+    permalink: /dsa/:path/
 defaults:
   - scope:
       path: ''
@@ -63,5 +66,11 @@ defaults:
     values:
       layout: lesson
       subject: infrastructure
+  - scope:
+      path: ''
+      type: dsa
+    values:
+      layout: lesson
+      subject: dsa
 exclude:
   - templates

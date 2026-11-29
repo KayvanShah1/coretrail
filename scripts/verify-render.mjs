@@ -8,6 +8,71 @@ const root = resolve('_site');
 const evidence = resolve('test-results/browser-qa');
 const cases = [
   {
+    name: 'dsa-handbook',
+    route: '/coretrail/dsa/',
+    text: 'Quick revision',
+  },
+  {
+    name: 'dsa-pattern-spotter',
+    route: '/coretrail/dsa/practice/pattern-spotter/',
+    text: 'Check the pattern',
+  },
+  {
+    name: 'dsa-complexity',
+    route: '/coretrail/dsa/foundations/complexity/',
+    text: 'Algorithms by pattern',
+  },
+  {
+    name: 'dsa-shortest-paths',
+    route: '/coretrail/dsa/graphs/shortest-path-frontiers/',
+    text: 'Dijkstra',
+  },
+  {
+    name: 'dsa-all-shortest-paths',
+    route: '/coretrail/dsa/graphs/all-shortest-paths/',
+    text: 'Both parents reach the target',
+  },
+  {
+    name: 'dsa-area-cut',
+    route: '/coretrail/dsa/search/equal-area-cut/',
+    text: 'Area below the cut is flat in the gap',
+  },
+  {
+    name: 'dsa-interval-overlap',
+    route: '/coretrail/dsa/greedy-intervals/overlap-counting/',
+    text: 'What is still active at time 3?',
+  },
+  {
+    name: 'dsa-segment-tree',
+    route: '/coretrail/dsa/range-queries/segment-tree-runs/',
+    text: 'Merging the longest equal-character run',
+  },
+  {
+    name: 'dsa-element-symbols',
+    route: '/coretrail/dsa/trees/element-symbol-segmentation/',
+    text: 'Two ways to spell cone',
+  },
+  {
+    name: 'dsa-problem-index',
+    route: '/coretrail/dsa/practice/problem-index/',
+    text: 'Intervals & sweeps',
+  },
+  {
+    name: 'dsa-coverage-map',
+    route: '/coretrail/dsa/practice/coverage-map/',
+    text: 'Practical Python and advanced revision',
+  },
+  {
+    name: 'dsa-interval-dp',
+    route: '/coretrail/dsa/dynamic-programming/interval-and-game-dp/',
+    text: 'Burst Balloons',
+  },
+  {
+    name: 'dsa-stone-game',
+    route: '/coretrail/dsa/dynamic-programming/stone-game-ii/',
+    text: 'Stone Game II',
+  },
+  {
     name: 'point-in-time',
     route: '/coretrail/ml/features/point-in-time-features/',
     text: 'availability leakage',
@@ -608,6 +673,35 @@ try {
       if (!content.toLowerCase().includes(test.text.toLowerCase())) {
         errors.push('Text missing: ' + test.text);
       }
+      if (test.name === 'dsa-pattern-spotter') {
+        const drills = page.locator('main article.prose details');
+        if ((await drills.count()) !== 8) {
+          errors.push('Expected 8 Pattern Spotter reveal panels');
+        } else {
+          const reveal = drills.first().locator('summary');
+          const answer = drills.first().locator('strong').first();
+          if (await answer.isVisible()) errors.push('Pattern Spotter answer starts open');
+          await reveal.click();
+          if (!(await answer.isVisible())) errors.push('Pattern Spotter answer did not open');
+          await reveal.click();
+        }
+      }
+      if (test.name === 'dsa-problem-index') {
+        await page.locator('.practice-filter[data-field="topic"]').selectOption('intervals');
+        const items = page.locator('.practice-item:visible');
+        if (
+          (await items.count()) !== 3 ||
+          (await items.locator('a[href*="greedy-intervals"]').count()) !== 3
+        ) {
+          errors.push('Expected 3 interval and sweep exercises');
+        }
+      }
+      if (test.name === 'dsa-complexity') {
+        const headers = await page.locator('main .prose table th:first-child').allTextContents();
+        for (const expected of ['Data structure', 'Sort or selection', 'Algorithm or pattern']) {
+          if (!headers.includes(expected)) errors.push('Missing complexity table: ' + expected);
+        }
+      }
       if (test.math) {
         const count = await page.locator('.math-expression').count();
         if (count !== test.formulaCount) {
@@ -930,17 +1024,51 @@ try {
   outcomes.push({ name: 'mobile-diagram-keyboard-scroll', errors: [] });
   await diagramPage.close();
 
-  const page = await browser.newPage();
-  await page.goto(origin + cases[0].route);
-  const next = page.locator('.lesson-pagination a.next');
-  if ((await next.count()) === 0) throw new Error('Missing Next lesson navigation');
-  await next.click();
-  const navigated = new URL(page.url()).pathname;
-  if (navigated === cases[0].route || !navigated.startsWith('/coretrail/ml/')) {
-    throw new Error('Next lesson navigation did not reach ML route: ' + navigated);
+  for (const navigation of [
+    { name: 'lesson-navigation', caseName: 'point-in-time', prefix: '/coretrail/ml/' },
+    {
+      name: 'dsa-lesson-navigation',
+      caseName: 'dsa-shortest-paths',
+      prefix: '/coretrail/dsa/',
+    },
+  ]) {
+    const start = cases.find((test) => test.name === navigation.caseName);
+    const page = await browser.newPage();
+    await page.goto(origin + start.route);
+    const next = page.locator('.lesson-pagination a.next');
+    if ((await next.count()) === 0)
+      throw new Error('Missing Next lesson navigation: ' + start.route);
+    await next.click();
+    const navigated = new URL(page.url()).pathname;
+    if (navigated === start.route || !navigated.startsWith(navigation.prefix)) {
+      throw new Error('Next lesson navigation reached an unexpected route: ' + navigated);
+    }
+    outcomes.push({ name: navigation.name, route: navigated, errors: [] });
+    await page.close();
   }
-  outcomes.push({ name: 'lesson-navigation', route: navigated, errors: [] });
-  await page.close();
+
+  const practice = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await practice.goto(origin + '/coretrail/dsa/practice/problem-index/');
+  await practice.locator('select[data-field="topic"]').selectOption('graphs');
+  await practice.locator('select[data-field="level"]').selectOption('intermediate');
+  if (
+    (await practice.locator('.practice-item:visible').count()) !== 2 ||
+    (await practice.locator('.practice-count').innerText()) !== '2 problems'
+  ) {
+    throw new Error('DSA topic and level filters did not narrow the problem index');
+  }
+  await practice.locator('select[data-field="topic"]').selectOption('dp');
+  await practice.locator('select[data-field="level"]').selectOption('advanced');
+  if (
+    (await practice.locator('.practice-item:visible').count()) !== 2 ||
+    !(await practice
+      .locator('.practice-item a[href$="/dynamic-programming/stock-trade-reconstruction/"]')
+      .isVisible())
+  ) {
+    throw new Error('DSA advanced DP filters did not surface the revision problems');
+  }
+  outcomes.push({ name: 'dsa-practice-filters', errors: [] });
+  await practice.close();
 } finally {
   await browser?.close();
   await new Promise((close) => server.close(close));

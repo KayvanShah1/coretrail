@@ -155,7 +155,7 @@ PostgreSQL query results are checked with deterministic fixtures. Native Postgre
 - [AI Engineering](../app/subjects/ai-engineering/index.md): inference, serving, deployment, retrieval, agents, evaluation and production operations.
 - [Infrastructure & DevOps](../app/subjects/infrastructure/index.md): containers, Kubernetes, scaling, cloud architecture and observability.
 - [System Design](../app/subjects/systems/index.md).
-- [DSA](../app/subjects/dsa/index.md).
+- [DSA](../app/subjects/dsa/index.md): algorithms, complexity, pattern selection, and interview practice in Python.
 
 See the [October interview-content audit](INTERVIEW_CONTENT_AUDIT_2026_10.md) for the source-to-chapter mapping, substantive corrections and verification scope.
 
@@ -168,3 +168,24 @@ Two dedicated chapters cover [data modelling and transactions](../app/subjects/c
 Five focused references now cover lake/warehouse design, partitioning and file sizing, query-plan evidence, transformation-tool selection and workload-based database selection. Kimball, Inmon and medallion have explicit diagrams alongside the existing Data Vault, Lambda, Kappa and hybrid diagrams.
 
 The [content ownership map](CONTENT_OWNERSHIP.md) records canonical explanations and applied-page scope. Overlapping introductions were consolidated, One Big Table moved to modelling, and the sitemap now includes Data Engineering alongside the other collections. Retired pages and their internal references were removed directly.
+
+## DSA handbook
+
+The [coverage and practice map](../app/subjects/collections/_dsa/practice/coverage-map.md) links the 18 NeetCode 150 topic families to CoreTrail pages. The practical Python route covers keyed aggregation, snapshot reconciliation, nested inputs, text parsing, streaming state, and interval sweeps. The [variant revision trail](../app/subjects/collections/_dsa/practice/variant-revision.md) links follow-up prompts to runnable templates and diagnosis labs. [Pattern Spotter](../app/subjects/collections/_dsa/practice/pattern-spotter.md) adds original blind prompts and revealable explanations. [Choose the right technique](../app/subjects/collections/_dsa/practice/pattern-map.md) holds the clue-to-pattern table.
+
+- [Foundations](../app/subjects/collections/_dsa/foundations/overview.md): Specify the result, reason about correctness, and estimate the work.
+- [Python for coding interviews](../app/subjects/collections/_dsa/python/overview.md): Choose containers, order records, and process keyed or nested input.
+- [Sequences, hashing & matrices](../app/subjects/collections/_dsa/sequences/overview.md): Scan, count, maintain a window, and traverse a grid.
+- [Sorting, selection & ranking](../app/subjects/collections/_dsa/sorting-selection/overview.md): Merge sorted inputs, partition around a pivot, and use stable tie keys.
+- [Binary search & monotone decisions](../app/subjects/collections/_dsa/search/overview.md): Find boundaries, test feasibility, and search unknown bounds.
+- [Linked lists, stacks, queues & heaps](../app/subjects/collections/_dsa/linear-structures/overview.md): Rewire pointers, manage monotonic state, and rank streaming candidates.
+- [Recursion, backtracking & divide and conquer](../app/subjects/collections/_dsa/recursive-search/overview.md): Restore path state, prune duplicates, and memoize recurring work.
+- [Trees & tries](../app/subjects/collections/_dsa/trees/overview.md): Traverse by depth, propagate subtree state, and index prefixes.
+- [Graphs & grids](../app/subjects/collections/_dsa/graphs/overview.md): Traverse dependencies, choose weighted frontiers, and connect components.
+- [Greedy algorithms, intervals & sweeps](../app/subjects/collections/_dsa/greedy-intervals/overview.md): Prove local decisions, merge ranges, and count active work.
+- [Dynamic programming](../app/subjects/collections/_dsa/dynamic-programming/overview.md): Write recurrences, choose loop order, and recover outputs.
+- [Range queries & online updates](../app/subjects/collections/_dsa/range-queries/overview.md): Use prefix state, Fenwick counts, and ordered segment merges.
+- [Math, geometry, bits & strings](../app/subjects/collections/_dsa/math-bits-strings/overview.md): Use arithmetic, coordinate transforms, masks, and matching prefixes.
+- [Interview patterns & combinations](../app/subjects/collections/_dsa/patterns/overview.md): Adapt a template when a constraint changes and solve practical Python prompts.
+- [Complexity & diagnosis labs](../app/subjects/collections/_dsa/diagnosis/overview.md): Reproduce a failure, compare work, and trace memory.
+- [Practice & revision](../app/subjects/collections/_dsa/practice/overview.md): Choose a problem or walk through comparisons from the revision trail.

@@ -213,5 +213,87 @@
       "title": "Reliability & operations",
       "description": "Quality, schema evolution, data contracts, reconciliation and recovery."
     }
+  ],
+  "dsa": [
+    {
+      "id": "foundations",
+      "title": "Foundations",
+      "description": "Specify the result, reason about correctness, and estimate the work."
+    },
+    {
+      "id": "python",
+      "title": "Python for coding interviews",
+      "description": "Choose containers, order records, and process keyed or nested input."
+    },
+    {
+      "id": "sequences",
+      "title": "Sequences, hashing & matrices",
+      "description": "Scan, count, maintain a window, and traverse a grid."
+    },
+    {
+      "id": "sorting-selection",
+      "title": "Sorting, selection & ranking",
+      "description": "Merge sorted inputs, partition around a pivot, and use stable tie keys."
+    },
+    {
+      "id": "search",
+      "title": "Binary search & monotone decisions",
+      "description": "Find boundaries, test feasibility, and search unknown bounds."
+    },
+    {
+      "id": "linear-structures",
+      "title": "Linked lists, stacks, queues & heaps",
+      "description": "Rewire pointers, manage monotonic state, and rank streaming candidates."
+    },
+    {
+      "id": "recursive-search",
+      "title": "Recursion, backtracking & divide and conquer",
+      "description": "Restore path state, prune duplicates, and memoize recurring work."
+    },
+    {
+      "id": "trees",
+      "title": "Trees & tries",
+      "description": "Traverse by depth, propagate subtree state, and index prefixes."
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs & grids",
+      "description": "Traverse dependencies, choose weighted frontiers, and connect components."
+    },
+    {
+      "id": "greedy-intervals",
+      "title": "Greedy algorithms, intervals & sweeps",
+      "description": "Prove local decisions, merge ranges, and count active work."
+    },
+    {
+      "id": "dynamic-programming",
+      "title": "Dynamic programming",
+      "description": "Write recurrences, choose loop order, and recover outputs."
+    },
+    {
+      "id": "range-queries",
+      "title": "Range queries & online updates",
+      "description": "Use prefix state, Fenwick counts, and ordered segment merges."
+    },
+    {
+      "id": "math-bits-strings",
+      "title": "Math, geometry, bits & strings",
+      "description": "Use arithmetic, coordinate transforms, masks, and matching prefixes."
+    },
+    {
+      "id": "patterns",
+      "title": "Interview patterns & combinations",
+      "description": "Adapt a template when a constraint changes and solve practical Python prompts."
+    },
+    {
+      "id": "diagnosis",
+      "title": "Complexity & diagnosis labs",
+      "description": "Reproduce a failure, compare work, and trace memory."
+    },
+    {
+      "id": "practice",
+      "title": "Practice & revision",
+      "description": "Choose a problem or walk through comparisons from the revision trail."
+    }
   ]
 }

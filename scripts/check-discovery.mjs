@@ -53,6 +53,31 @@ assert.ok(
   'Data Engineering lessons must be discoverable',
 );
 
+const dsaIndex = searchPages.filter((entry) => entry.subject === 'dsa');
+const dsaRoutes = [
+  '/dsa/',
+  '/dsa/foundations/problem-contracts/',
+  '/dsa/graphs/shortest-path-frontiers/',
+  '/dsa/practice/revision-drills/',
+  '/dsa/practice/pattern-spotter/',
+  '/dsa/search/equal-area-cut/',
+  '/dsa/greedy-intervals/overlap-counting/',
+  '/dsa/greedy-intervals/interval-subtraction/',
+  '/dsa/trees/element-symbol-segmentation/',
+  '/dsa/trees/prefix-tries/',
+  '/dsa/python/sessionization/',
+  '/dsa/sequences/next-permutation/',
+  '/dsa/dynamic-programming/stock-trade-reconstruction/',
+  '/dsa/dynamic-programming/stone-game-ii/',
+];
+for (const route of dsaRoutes) {
+  assert.ok(
+    dsaIndex.some((entry) => entry.url === base + route),
+    `DSA search result: ${route}`,
+  );
+  assert.ok(locations.includes(origin + base + route), `DSA sitemap URL: ${route}`);
+}
+
 const notFound = fs.readFileSync(path.join(output, '404.html'), 'utf8');
 assert.match(notFound, /<meta name="robots" content="noindex, follow">/);
 console.log(

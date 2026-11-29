@@ -5,21 +5,21 @@
 
 > What interviews made me revisit.
 
-A Jekyll handbook for technical interview revision across data, AI, machine learning, software engineering, and related topics, with light and dark themes.
+CoreTrail is where I keep the things I want to remember before an interview or when I run into the same problem again. I use it to skim a pattern, check an example, and pick up the detail I forgot.
 
 **[Open CoreTrail →](https://kayvanshah1.github.io/coretrail/)**
 
 ## Screenshots
 
-### Desktop: Home page (dark mode, 1440 px viewport)
+### Desktop home · Dark mode
 
-[![CoreTrail desktop home page with Home, Subjects, Resources, and About navigation above the subject directory](app/assets/images/screenshots/desktop-home.png)](app/assets/images/screenshots/desktop-home.png)
+[![CoreTrail desktop home with DSA marked available alongside the other published subjects](app/assets/images/screenshots/desktop-home.png)](app/assets/images/screenshots/desktop-home.png)
 
-### Mobile: SQL lesson (light mode)
+### Mobile Pattern Spotter · Light mode
 
-<a href="app/assets/images/screenshots/mobile-lesson.png"><img src="app/assets/images/screenshots/mobile-lesson.png" alt="CoreTrail mobile Window frames lesson with the current header, page outline, and interactive frame explorer" width="390" /></a>
+<a href="app/assets/images/screenshots/mobile-pattern-spotter.png"><img src="app/assets/images/screenshots/mobile-pattern-spotter.png" alt="CoreTrail mobile Pattern Spotter with the first signed-sum drill open to its prefix-sum answer" width="390" /></a>
 
-After visual changes, serve the site locally and recapture affected screenshots from `http://localhost:4000/coretrail/`. The desktop home image uses dark mode and a 2× device scale.
+To refresh the images, serve the current branch and capture the home page at 1440 px in dark mode and `/dsa/practice/pattern-spotter/` at 390 px in light mode. Both captures use a 2× device scale.
 
 ## Why I built it
 
@@ -63,32 +63,19 @@ The same happens while building. If I run into something worth understanding pro
 
 ## What's here
 
-SQL remains the most developed section. AI Engineering now includes an inference-to-production-serving trail, and Infrastructure & DevOps covers the reusable container, Kubernetes, scaling, and observability mechanics behind it.
+| Subject                                                         | What I come back to                                                                   |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [DSA](app/subjects/dsa/index.md)                                | Python templates, common traps, Big-O tables, and worked problems across 16 chapters. |
+| [SQL](app/subjects/sql/index.md)                                | Query patterns, window frames, database design, and PostgreSQL performance labs.      |
+| [Data Engineering](app/subjects/data-engineering/index.md)      | Ingestion, modeling, batch and streaming, orchestration, and reliability.             |
+| [Machine Learning](app/subjects/ml/index.md)                    | Models, features, evaluation, and production serving.                                 |
+| [AI Engineering](app/subjects/ai-engineering/index.md)          | LLM inference, serving, deployment, observability, and production trade-offs.         |
+| [Infrastructure & DevOps](app/subjects/infrastructure/index.md) | Containers, Kubernetes, scaling, and telemetry.                                       |
+| [System Design](app/subjects/systems/index.md)                  | Planned.                                                                              |
 
-CoreTrail is meant to grow across:
+For DSA, try [Pattern Spotter](app/subjects/collections/_dsa/practice/pattern-spotter.md) to pick a technique before revealing the answer. Use the [pattern map](app/subjects/collections/_dsa/practice/pattern-map.md) when you remember the clue but need the template, or jump straight to the [time and space tables](app/subjects/collections/_dsa/foundations/complexity.md).
 
-- Data Engineering
-- Machine Learning
-- AI Engineering
-- Infrastructure & DevOps
-- System Design
-- DSA
-
-The structure keeps the same idea: **fast recall first, depth when needed.**
-
-### Included
-
-- SQL currently has 83 topic pages across 15 chapters, plus chapter overviews.
-- AI Engineering covers LLM inference, KV cache, continuous batching, inference engines, replicas/parallelism, deployment, autoscaling, failures, and serving observability.
-- Infrastructure & DevOps covers containers, GPU access, Kubernetes workload/network/storage/health primitives, autoscaling layers, and telemetry.
-- Machine Learning includes a bridge comparing conventional model serving with LLM serving.
-- Expandable navigation, page outlines, and full-text search with Ctrl/Cmd K.
-- Search metadata supports aliases, tools, keywords, and interview-style queries without rendering tag clutter; pages also emit DocSearch-friendly metadata and a sitemap.
-- Ranked search results show highlighted matching passages; the sun/moon toggle remembers your theme.
-- Copyable SQL, expandable answers, problem filters, and an interactive window-frame explorer.
-- PostgreSQL-first examples with selected BigQuery/MySQL differences.
-- A filterable practice directory links 12 questions from StrataScratch, LeetCode, and DataLemur to related lessons.
-- Native PostgreSQL labs use 120,000 orders and 90,000 events to check index access, date predicates, and partition pruning.
+Press **Ctrl/Cmd K** to search the handbook. Code examples are copyable, practice answers can be revealed, and the site remembers the light or dark theme.
 
 ## A note on AI
 
@@ -117,7 +104,7 @@ Jekyll + Liquid, Markdown, custom CSS, vanilla JavaScript, PostgreSQL/PGlite, Pl
 app/
   templates/          # Liquid layouts and reusable includes
   subjects/           # Subject content
-    collections/      # Jekyll lesson collections (_sql, _ml, _ai, _infra)
+    collections/      # Jekyll lessons grouped by subject
     <subject>/index.md # Subject landing pages
   _data/              # Subject, chapter, and practice metadata
   _sass/              # Stylesheet partials
@@ -128,12 +115,12 @@ app/
   pages/404.html      # Not-found page, published at /404.html
 
 docs/                 # Content coverage and validation notes
-scripts/              # Content and SQL checks
+scripts/              # Content, SQL, discovery, and browser checks
 tests/                # Search regression tests
 _config.yml           # Jekyll configuration; source is app/
 ```
 
-Subject landing pages live in `app/subjects/<subject>/index.md`. Published lessons live in `app/subjects/collections/_sql/`, `_ml/`, `_ai/`, and `_infra/`. Source locations are independent of public routes such as `/sql/windows/frames/` and `/ai-engineering/production/autoscaling/`.
+Subject landing pages live in `app/subjects/<subject>/index.md`. Published lessons live under `app/subjects/collections/` in `_dsa`, `_sql`, `_de`, `_ml`, `_ai`, and `_infra`. See a public route such as `/dsa/practice/pattern-spotter/` or `/sql/windows/frames/`.
 
 ## Run locally
 
@@ -162,7 +149,7 @@ bundle exec jekyll serve --baseurl /coretrail
 
 Open [localhost:4000 →](http://localhost:4000/coretrail/)
 
-Run the check with:
+Run content, search, and SQL checks with:
 
 ```sh
 npm ci
