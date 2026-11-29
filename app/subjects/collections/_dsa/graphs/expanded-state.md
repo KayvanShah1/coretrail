@@ -9,11 +9,11 @@ keywords: ["Cheapest Flights Within K Stops","expanded state","layered Bellman�
 interview_queries: ["why does Dijkstra fail with a stop limit"]
 ---
 
-## Keep arrivals with different future options
+**`k` stops means `k + 1` edges.** With a 2-edge limit, `S → A → X` costs 2 but uses the entire budget. `S → X` costs 5 and can still take the `X → T` edge for 1. The cheapest valid route costs 6.
 
-A route to X may cost 2 after using two edges. A direct route may cost 5 after one edge. With a limit of two edges and one last edge from X to the target costing 1, only the direct arrival can finish. The answer is 6.
+## Layered Bellman–Ford
 
-With nonnegative fares, heap search can use `(node, edges_used)` as the state. A distance table keyed by node alone loses needed information. Another option is to compute the best cost with each allowed edge count in turn.
+Start each pass with a copy and read every starting cost from the previous layer. An update can use only 1 new edge.
 
 ```python
 from math import inf
@@ -31,9 +31,11 @@ def cheapest_with_edge_limit(n, edges, source, target, limit):
     return None if cost[target] == inf else cost[target]
 ```
 
-Each pass reads the previous layer, so an update cannot consume two edges in one pass. Copying it forward also preserves routes that use fewer edges. For K intermediate stops, allow K + 1 edges.
+Copying the distances forward also keeps routes that used fewer edges. **Time** `O(V + L(V + E))` for `L` allowed edges. **Auxiliary space** `O(V)`.
 
-For L layers, the loop costs O(L(V + E)) after O(V) setup and uses O(V) extra space. ## Heap search with an expanded state
+## Heap search with an expanded state
+
+Use nonnegative fares and key the distance by `(node, edges_used)`. The first live target popped is the cheapest feasible arrival.
 
 ```python
 from heapq import heappop, heappush
@@ -61,4 +63,4 @@ def cheapest_with_edge_limit_heap(graph, source, target, limit):
     return None
 ```
 
-The first live target pop is the cheapest feasible arrival because the heap expands by total cost. The expanded graph has up to (L + 1)V states and LE transitions. Apply the [Dijkstra bounds]({{ '/dsa/graphs/shortest-path-frontiers/' | relative_url }}) to those counts. The same modeling question applies to keys, parity, or cooldown. If two arrivals give different possible futures, their states need to retain that difference.
+The expanded graph has up to `(L + 1)V` states and `LE` transitions. Apply the [Dijkstra bounds]({{ '/dsa/graphs/shortest-path-frontiers/' | relative_url }}) to those counts. The same modeling question applies to keys, parity, or cooldown. If two arrivals give different possible futures, their states need to retain that difference.

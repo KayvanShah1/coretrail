@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Choosing a container changes update cost, ownership, and ordering. Check which operation the main loop repeats, and what state it must keep between records.
+Use a `dict` or `set` for key lookup and a `deque` for removal from the front. Watch for copies and shared rows inside a loop.
 
 | Problem signal | Template to try |
 |---|---|
@@ -23,4 +23,5 @@ Choosing a container changes update cost, ownership, and ordering. Check which o
 <li><a href="{{ '/dsa/python/container-costs/' | relative_url }}">Container costs &amp; record ordering</a><span>Watch shifting, slicing, and aliasing in a hot loop.</span></li>
 <li><a href="{{ '/dsa/python/keyed-records/' | relative_url }}">Group records &amp; reconcile snapshots</a><span>Index by ID, resolve duplicates, and compare keyed state.</span></li>
 <li><a href="{{ '/dsa/python/nested-and-streaming/' | relative_url }}">Nested records, parsing &amp; streaming</a><span>Choose stack depth, a parser, and the size of live state.</span></li>
+<li><a href="{{ '/dsa/python/sessionization/' | relative_url }}">Count sessions in an event stream</a><span>Keep a timestamp per key and count gaps above the threshold.</span></li>
 </ul>

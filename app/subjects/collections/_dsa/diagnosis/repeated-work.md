@@ -34,6 +34,6 @@ def compatibility_probe_counts(n):
     return linear, binary
 ```
 
-`compatibility_probe_counts(4)` returns `(6, 4)`. The linear counts grow as n(n − 1)/2. Repeat with n = 128 and 256. Then ask what happens if a fresh scan appears inside every (index, picks remaining) state. The [interval DP lesson]({{ '/dsa/dynamic-programming/interval-and-game-dp/' | relative_url }}) factors compatibility out of that state loop.
+`compatibility_probe_counts(4)` returns `(6, 4)`. The linear counts grow as n(n − 1)/2. At `n = 128` the counts are `(8128, 649)`. At `n = 256` they are `(32640, 1546)`. Then ask what happens if a fresh scan appears inside every (index, picks remaining) state. The [interval DP lesson]({{ '/dsa/dynamic-programming/interval-and-game-dp/' | relative_url }}) factors compatibility out of that state loop.
 
 For sorted-list insertion, count both comparisons and moved entries. Binary search reduces comparisons, but a front insertion still moves the tail. Compare with [Fenwick updates]({{ '/dsa/range-queries/fenwick/' | relative_url }}) when rank counts are the required operation.

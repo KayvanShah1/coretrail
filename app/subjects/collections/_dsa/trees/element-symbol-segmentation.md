@@ -2,19 +2,35 @@
 title: "Segment words into element symbols"
 description: "Reuse a trie across words and reconstruct one or all valid symbol sequences."
 chapter: "trees"
-order: 4
-sequence: 364
+order: 5
+sequence: 365
 level: "Intermediate"
 keywords: ["periodic table word segmentation","element symbols","trie batch segmentation","word break","enumerate decompositions"]
 interview_queries: ["form a word from periodic table symbols","reuse the dictionary across thousands of words"]
 references: [{"title":"NIST Periodic Table of the Elements","url":"https://www.nist.gov/pml/periodic-table-elements"},{"title":"LeetCode Word Break II","url":"https://leetcode.com/problems/word-break-ii/"}]
+mermaid: true
 ---
 
-Given an ASCII word and a vocabulary of valid one- or two-letter element symbols, split the word into symbols. Match case-insensitively and keep the vocabulary's spelling in the output. Symbols can be reused. A single word may have several decompositions. With vocabulary `["C", "O", "Co", "Ne"]`, `"cone"` can be `("C", "O", "Ne")` or `("Co", "Ne")`.
+Split an ASCII word into reusable 1- or 2-letter symbols. Match case-insensitively and return the vocabulary’s spelling.
+
+{% capture diagram_code %}
+flowchart LR
+accTitle: Element-symbol paths
+A["Offset 0"] -->|C| B["Offset 1"]
+A -->|Co| C["Offset 2"]
+B -->|O| C
+C -->|Ne| D["Offset 4"]
+{% endcapture %}
+{% capture diagram_fallback %}
+With C, O, Co, and Ne, the offsets 0 → 1 → 2 → 4 spell C + O + Ne. The offsets 0 → 2 → 4 spell Co + Ne.
+{% endcapture %}
+{% include diagram.html title="Two ways to spell cone" code=diagram_code fallback=diagram_fallback caption=true %}
+
+Return 1 viable path or enumerate them all.
 
 ## Identify the repeated choice
 
-At position i, try every vocabulary token that starts there. The remaining question depends on the next position. With a one- or two-letter vocabulary, a shared hash set and memoized depth-first search (DFS) can already do constant expected work per position. Choosing the shortest match greedily can fail. With only `["C", "Co", "Ne"]`, choosing C first leaves no valid suffix, while Co succeeds.
+Try tokens that start at the current index. The rest depends only on the next index. For 1- or 2-letter tokens, a shared set and memoized depth-first search (DFS) do constant expected work per index. Choosing the shortest match greedily can fail. With only `["C", "Co", "Ne"]`, choosing C first leaves no valid suffix, while Co succeeds.
 
 ## Batch follow-up: build the prefix trie once
 
@@ -85,8 +101,8 @@ class ElementSegmenter:
                 path.pop()
 ```
 
-With the four-symbol vocabulary above, `list(segmenter.all("cOnE"))` gives both decompositions. `segmenter.one("xyz")` is `None`, and the empty word has one empty decomposition. The trie accepts its supplied vocabulary as authoritative. Length and letter checks validate format only. If the task asks whether an input token is a real element symbol, check membership in a curated list.
+With the 4 symbols above, `list(segmenter.all("cOnE"))` gives both decompositions. `segmenter.one("xyz")` is `None`, and the empty word has one empty decomposition. The trie accepts its supplied vocabulary as authoritative. Length and letter checks validate format only. If the task asks whether an input token is a real element symbol, check membership in a curated list.
 
-Building the trie takes expected O(S) time and O(S) space for S characters across the input vocabulary. With the two-letter cap, one word of length n takes expected O(n) time and O(n) auxiliary space. The batch iterator retains only one word's working state at a time. Enumerating every decomposition adds time proportional to the total number of symbols emitted. The generator uses O(n) working space and avoids Python recursion depth. With arbitrary token lengths up to L, scanning the trie from each start can take O(nL) time in the worst case, and storing every viable transition can use O(nL) space.
+Building the trie takes expected O(S) time and O(S) space for S characters across the input vocabulary. With the 2-letter cap, one word of length n takes expected O(n) time and O(n) auxiliary space. The batch iterator retains only one word's working state at a time. Enumerating every decomposition adds time proportional to the total number of symbols emitted. The generator uses O(n) working space and avoids Python recursion depth. With arbitrary token lengths up to L, scanning the trie from each start can take O(nL) time in the worst case, and storing every viable transition can use O(nL) space.
 
-Compare [prefix tries]({{ '/dsa/trees/construction-and-tries/' | relative_url }}) for vocabulary reuse and [return-value DFS]({{ '/dsa/recursive-search/return-values-and-partitions/' | relative_url }}) for sentence construction with memoization.
+Compare [prefix tries]({{ '/dsa/trees/prefix-tries/' | relative_url }}) for vocabulary reuse and [return-value DFS]({{ '/dsa/recursive-search/return-values-and-partitions/' | relative_url }}) for sentence construction with memoization.

@@ -1,5 +1,5 @@
 ---
-title: "Grid & sequence DP"
+title: "Grid & sequence dynamic programming"
 description: "Compare prefix states and retain the previous diagonal when rolling storage."
 chapter: "dynamic-programming"
 order: 3
@@ -14,6 +14,10 @@ keywords: ["2D DP","LCS","Distinct Subsequences","Edit Distance","Unique Paths"]
 | Longest common subsequence | Best length using the first i and j characters | Drop from either prefix, or match diagonally |
 | Edit distance | Fewest edits between two prefixes | Insert, delete, replace, or match |
 | Distinct subsequences | Number of ways the source prefix forms a target prefix | Skip current source, or use it if it matches |
+
+## Longest common subsequence
+
+For longest common subsequence (LCS), `dp[j]` holds the best length for the processed prefix and `j` characters of the shorter string. Save the old entry before overwriting it. It becomes the previous diagonal for the next column.
 
 ```python
 def lcs_length(first, second):
@@ -30,8 +34,15 @@ def lcs_length(first, second):
                 dp[j] = max(above, dp[j - 1])
             diagonal = above
     return dp[-1]
+```
 
+`lcs_length("abcde", "ace")` returns `3`. **Time** `O(mn + m + n)` for lengths `m` and `n`. **Auxiliary space** `O(min(m, n) + 1)`. To return the subsequence itself, retain reconstruction information, commonly the full table.
 
+## Distinct subsequences
+
+Count the ways to form each target prefix. Read `ways[j - 1]` from the previous source prefix by scanning backward. Scanning forward can use the same source character twice.
+
+```python
 def distinct_subsequence_count(source, target):
     ways = [1] + [0] * len(target)
     for char in source:
@@ -41,4 +52,4 @@ def distinct_subsequence_count(source, target):
     return ways[-1]
 ```
 
-`lcs_length("abcde", "ace")` is 3. `distinct_subsequence_count("rabbbit", "rabbit")` is 3. In the counting problem, skipping preserves the old count and taking uses the previous source prefix. Descending j prevents one source character from taking two target positions. Time is O(mn + m + n). Extra space is O(min(m, n) + 1) for LCS and O(target length + 1) for counting. To return an actual LCS, retain reconstruction information, commonly the full table.
+`distinct_subsequence_count("rabbbit", "rabbit")` returns `3`. **Time** `O(mn + m + n)` for source length `m` and target length `n`. **Auxiliary space** `O(n + 1)`.

@@ -8,7 +8,7 @@ level: "Core"
 keywords: ["DSU","union find","Kruskal","Prim","minimum spanning tree","redundant connection"]
 ---
 
-Union-find, also called disjoint set union, stores a representative for each component. Compress paths while finding roots and attach the smaller component to the larger. Edges that connect two existing roots merge components.
+Union-find, or disjoint set union (DSU), stores a root for each component. An edge merges components only when its endpoints have different roots. Compress paths during lookup and attach the smaller component to the larger.
 
 ```python
 class DisjointSet:

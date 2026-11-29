@@ -10,7 +10,7 @@ interview_queries: ["subtract intervals from a sorted list","subtract one float 
 references: [{"title":"LeetCode Interval List Intersections, a related two-pointer problem","url":"https://leetcode.com/problems/interval-list-intersections/"}]
 ---
 
-Keep the portions of list A that are outside every interval in list B. Both lists are sorted by start, with no overlaps within a list. Each range `[start, end)` is nonempty and can have fractional endpoints. Half-open intervals let the result use the same representation after any cut. Adjacent pieces retain their source range boundaries. For closed real intervals, confirm how open and closed endpoints should be represented in the result.
+Subtract B from A. Both lists contain sorted, nonoverlapping, nonempty half-open ranges `[start, end)`. Endpoints can be fractional. Keep the source boundaries between adjacent pieces. Closed real intervals may need open and closed endpoints in the result.
 
 ## Keep an unprocessed cursor in the current range
 
@@ -38,7 +38,13 @@ def subtract_intervals(base, cuts):
     return pieces
 ```
 
-Subtracting `[(4.3, 9.3)]` from `[(2.5, 7.5)]` leaves `[(2.5, 4.3)]`. With base ranges `[(0, 3), (5, 8), (9, 12)]` and one cut `[(2, 10)]`, the answer is `[(0, 2), (10, 12)]`. The second base range disappears and the same cut still applies to the third. A cut starting exactly at a base range's end removes nothing from it.
+Subtracting `[(4.3, 9.3)]` from `[(2.5, 7.5)]` leaves `[(2.5, 4.3)]`. A cut starting at the end of a base range removes nothing from it.
+
+| Base range | Cut `[2, 10)` | Keep |
+|---|---|---|
+| `[0, 3)` | Extends past `3` | `[0, 2)` |
+| `[5, 8)` | Covers the whole range | Nothing |
+| `[9, 12)` | Ends inside the range | `[10, 12)` |
 
 The cut pointer advances at most m times in total. Each base range can also cause one early exit when the current cut reaches the range's end. Time is O(n + m + z) including z emitted pieces. Auxiliary space is O(1) beyond those pieces. If the input cuts overlap or arrive out of order, sort and normalize them first. The related [merge and insert lesson]({{ '/dsa/greedy-intervals/merge-and-insert/' | relative_url }}) uses closed intervals, so adjust its endpoint rule if reusing it.
 

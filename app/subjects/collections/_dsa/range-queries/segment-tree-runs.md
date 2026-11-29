@@ -6,9 +6,23 @@ order: 3
 sequence: 463
 level: "Core"
 keywords: ["segment tree","Longest Substring of One Repeating Character","custom merge","point update"]
+mermaid: true
 ---
 
-For the longest run of equal characters after each replacement, a segment's best run can be on either side or cross the split. Keep its size, boundary characters, matching prefix and suffix lengths, and best run. A crossing run exists only when the boundary characters match.
+After replacing a character, rebuild only its ancestors. The **crossing run** is the left suffix plus the right prefix when their characters match.
+
+{% capture diagram_code %}
+flowchart LR
+accTitle: Segment tree merge
+L["Left abb: suffix bb (2)"] --> P["Parent abbbc: best run 3"]
+R["Right bc: prefix b (1)"] --> P
+{% endcapture %}
+{% capture diagram_fallback %}
+The left suffix is bb and the right prefix is b. Their characters match, so the parent considers the crossing run bbb of length 3. An update to either child recomputes the parent.
+{% endcapture %}
+{% include diagram.html title="Merging the longest equal-character run" code=diagram_code fallback=diagram_fallback caption=true %}
+
+Each node stores its length, first and last characters, equal prefix and suffix lengths, and best run.
 
 ```python
 def longest_runs_after_updates(text, updates):

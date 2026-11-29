@@ -7,9 +7,10 @@ sequence: 424
 level: "Intermediate"
 keywords: ["interval overlap","overlapping pair count","touching endpoints","peak concurrency","heap active intervals"]
 interview_queries: ["does end equal start count as overlap","count overlapping pairs with a heap"]
+mermaid: true
 ---
 
-You have a collection of time ranges. Find the greatest number active at any moment and the number of unordered pairs that overlap. First ask what happens when one range ends exactly when another starts. Under closed intervals `[start, end]` they overlap. Under half-open intervals `[start, end)` they can reuse the same resource.
+Count the maximum active ranges and the total unordered pairs. At a shared endpoint, closed ranges overlap. Half-open ranges release the resource before the next start.
 
 | Requested output | What to keep |
 |---|---|
@@ -18,6 +19,19 @@ You have a collection of time ranges. Find the greatest number active at any mom
 | Minimum number of identical rooms | Peak active count under the scheduling contract |
 
 ## Sort by start, expire by earliest end
+
+Every live interval makes 1 pair with the new interval. Count those pairs before pushing the new end.
+
+{% capture diagram_code %}
+flowchart LR
+accTitle: Touching endpoints
+X["Time 3: 1 ends, 2 start"] --> C["Closed: all 3 share time 3"]
+X --> H["Half-open: only new 2 share time 3"]
+{% endcapture %}
+{% capture diagram_fallback %}
+For intervals (1, 3), (3, 5), (3, 4), closed endpoints include all 3 at time 3, for peak 3 and 3 pairs. Half-open endpoints release the first range, for peak 2 and 1 pair.
+{% endcapture %}
+{% include diagram.html title="What is still active at time 3?" code=diagram_code fallback=diagram_fallback caption=true %}
 
 ```python
 from heapq import heappop, heappush
@@ -46,7 +60,7 @@ def overlap_counts(intervals, *, closed=False):
     return peak, pairs
 ```
 
-With ranges `[(1, 3), (3, 5), (3, 4)]`, the closed version returns `(3, 3)`. At time 3 the first range is still active, and each new range overlaps the earlier ones. The half-open version returns `(2, 1)` because the first range expires before the other two begin. Counting pairs before pushing prevents counting the new range against itself. Three duplicate nonempty ranges give three pairs and peak three.
+For `[(1, 3), (3, 5), (3, 4)]` the closed version returns `(3, 3)` and the half-open version returns `(2, 1)`. With 3 duplicate nonempty ranges, the peak and pair count are both 3.
 
 Sorting costs O(n log(n + 1)) time and O(n) memory for the sorted copy. Each interval is pushed once and popped at most once. For already start-ordered input, scanning it directly takes O(n log(p + 2)) time and O(p) auxiliary space for peak p. The shown code sorts its input. Use [event deltas or room reuse]({{ '/dsa/greedy-intervals/sweep-and-room-assignment/' | relative_url }}) when only the peak or number of allocated rooms is requested.
 

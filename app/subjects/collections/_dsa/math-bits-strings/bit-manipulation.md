@@ -10,11 +10,14 @@ keywords: ["Single Number","Sum of Two Integers","XOR","bit mask","32 bit"]
 
 | Goal | Operation |
 |---|---|
-| Test or set position i | `x & (1 << i)` or `x | (1 << i)` |
+| Test bit `i` | `x & (1 << i)` returns `0` or `1 << i` |
+| Set bit `i` | `x \| (1 << i)` |
 | Remove the lowest set bit | `x & (x - 1)` |
 | Get the lowest set bit | `x & -x` |
-| Cancel duplicate pairs | XOR the values |
+| Cancel duplicate pairs | Exclusive OR (XOR) the values |
 | Propagate carry | `(a & b) << 1` |
+
+## Find the unpaired value with XOR
 
 ```python
 def single_among_pairs(values):
@@ -22,8 +25,15 @@ def single_among_pairs(values):
     for value in values:
         result ^= value
     return result
+```
 
+`single_among_pairs([4, 1, 2, 1, 2])` returns `4`. Matching pairs cancel. **Time** `O(n)` fixed-width operations. **Auxiliary space** `O(1)`.
 
+## Add with signed 32-bit wraparound
+
+XOR gives the sum without carries. Shift carries left and mask them to 32 bits so Python’s integers stay inside the signed 32-bit model.
+
+```python
 def sum_int32(a, b):
     mask, sign = 0xFFFFFFFF, 0x80000000
     a, b = a & mask, b & mask
@@ -32,6 +42,6 @@ def sum_int32(a, b):
     return a if a < sign else ~(a ^ mask)
 ```
 
-`single_among_pairs([4, 1, 2, 1, 2])` is 4. XOR cancels equal pairs and the scan takes O(n) fixed-width operations with O(1) space. `sum_int32(-2, 1)` is −1. Masking caps carries to signed 32-bit arithmetic. The loop takes at most w rounds for width w, with O(1) words. For unrestricted Python integers, multiplication and shifts can have operand-size-dependent costs.
+`sum_int32(-2, 1)` returns `-1`. The loop takes at most `w` rounds for width `w` and uses `O(1)` words. Operations on unrestricted Python integers can cost more as operands grow.
 
 For masks representing subsets, iterate the bit positions to recover selected elements or use [explicit include/skip recursion]({{ '/dsa/recursive-search/subsets-and-permutations/' | relative_url }}) when a bitwise version is unnecessary.

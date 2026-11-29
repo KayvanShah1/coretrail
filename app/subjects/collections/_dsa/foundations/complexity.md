@@ -16,7 +16,7 @@ references:
     url: "https://algs4.cs.princeton.edu/cheatsheet/"
 ---
 
-Use the tables to look up a bound, then explain it from the number of operations and the state your implementation keeps.
+Jump to [data structure operations](#data-structure-operations), [sorting and selection](#sorting-and-selection), or [algorithms by pattern](#algorithms-by-pattern).
 
 ## Data structure operations
 
@@ -31,7 +31,7 @@ Storage describes the structure itself. Read a bound together with its operation
 | [Sorted array]({{ '/dsa/search/boundaries/' | relative_url }}) | Index O(1). Binary search O(log n). | O(n) worst case for shifting. | O(n) worst case for shifting. | O(n) |
 | [Binary heap]({{ '/dsa/linear-structures/heaps/' | relative_url }}) | Peek at the root O(1). Find an arbitrary value O(n). | Push O(log n), amortized with dynamic-array growth. | Pop the root O(log n), amortized with dynamic-array resizing. | O(n) |
 | [Binary search tree]({{ '/dsa/trees/subtree-state-and-bst/' | relative_url }}) | Find O(h). | Insert O(h). | Delete by key O(h). | O(n) |
-| [Trie]({{ '/dsa/trees/construction-and-tries/' | relative_url }}) | Word or prefix of length L in expected O(L) with dict-backed edges. | Expected O(L). | Expected O(L), including pruning unused nodes. | O(P) for P distinct stored prefixes, plus the root. |
+| [Trie]({{ '/dsa/trees/prefix-tries/' | relative_url }}) | Word or prefix of length L in expected O(L) with dict-backed edges. | Expected O(L). | Expected O(L), including pruning unused nodes. | O(P) for P distinct stored prefixes, plus the root. |
 | [Union-find]({{ '/dsa/graphs/union-find-and-mst/' | relative_url }}) | Find amortized O(α(n)). | Union amortized O(α(n)). | Edge deletion requires a different connectivity structure. | O(n) |
 | [Fenwick tree]({{ '/dsa/range-queries/fenwick/' | relative_url }}) | Prefix or range sum O(log n). | Point addition O(log n). | Removing a contribution is a negative addition. | O(n) |
 | [Segment tree]({{ '/dsa/range-queries/segment-tree-runs/' | relative_url }}) | Range query O(log n). | Point replacement O(log n). | Reset a leaf to its identity value in O(log n). | O(n) |
@@ -87,7 +87,7 @@ The time and auxiliary space below describe the linked implementation or the spe
 | [Burst Balloons]({{ '/dsa/dynamic-programming/interval-and-game-dp/' | relative_url }}) | O(n³) | O(n²) | Try the last balloon for every pair of interval boundaries. |
 | [KMP substring matching]({{ '/dsa/math-bits-strings/string-matching/' | relative_url }}) | O(n + m) for text length n and nonempty pattern length m | O(m) | Build prefix fallback once. Each advance or fallback is charged to a change in matched length. |
 
-### Three costs to say aloud
+### 3 costs to say aloud
 
 - **Finding and updating can have different costs.** Binary search finds a sorted Python list's insertion point in O(log n). Inserting near the front then shifts O(n) entries.
 - **State can be larger than the input graph.** If reaching a node with a different stop budget, key set, or parity changes future choices, count the distinct states and transitions used by the algorithm.

@@ -10,7 +10,7 @@ keywords: ["Kahn algorithm","Course Schedule","directed acyclic graph","cycle de
 
 ## Process vertices whose prerequisites are satisfied
 
-Represent each dependency as prerequisite → dependent. Count incoming edges and enqueue every vertex whose count is zero. Removing a ready vertex reduces the remaining prerequisite count of each dependent.
+Represent each dependency as prerequisite → dependent. Count incoming edges and enqueue every vertex whose count is 0. Removing a ready vertex reduces the remaining prerequisite count of each dependent.
 
 ```python
 from collections import deque

@@ -8,7 +8,7 @@ level: "Core"
 keywords: ["binary search on answer","monotone feasibility","Koko Eating Bananas","minimum rate"]
 ---
 
-A rate x is feasible if it finishes all work within the allowed time. Under the rule that each pile needs `ceil(pile / x)` hours, that sum never increases when x rises. Feasible rates therefore form a suffix.
+Search for the first rate `x` that meets the deadline. Each pile takes `ceil(pile / x)` hours. Raising `x` never raises the total, so any larger rate still works.
 
 ```python
 def minimum_rate(piles, hours):

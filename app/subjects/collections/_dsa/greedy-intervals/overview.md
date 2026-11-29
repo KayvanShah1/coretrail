@@ -8,14 +8,16 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-A greedy choice needs a reason it can safely replace or extend a candidate solution. Intervals add a second question about whether touching endpoints overlap.
+A greedy choice works when you can make it without losing an optimal result. For intervals, check the endpoint rule first. At time 3, `[1, 3]` overlaps `[3, 5]`, while `[1, 3)` frees the resource for `[3, 5)`.
 
 | Problem signal | Template to try |
 |---|---|
 | Reach the end using bounded jumps | Track the furthest reachable position |
 | Pick the most compatible equal-value bookings | Take the earliest finish |
 | Return the union of covered ranges | Sort and merge |
-| Count simultaneous jobs | Sweep events or track finishes in a heap |
+| Count simultaneous jobs or rooms | Sweep events or reuse the earliest finish |
+| Count all overlapping pairs | Count live ends before adding the next range |
+| Remove blocked ranges | Keep the cut pointer across base ranges |
 
 ## In this chapter
 

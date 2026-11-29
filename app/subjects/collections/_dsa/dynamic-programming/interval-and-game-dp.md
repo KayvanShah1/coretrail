@@ -1,14 +1,14 @@
 ---
-title: "Interval scheduling, Burst Balloons & games"
+title: "Weighted interval scheduling & Burst Balloons"
 description: "Avoid repeated compatibility scans and choose state boundaries that survive an action."
 chapter: "dynamic-programming"
-order: 5
-sequence: 445
+order: 6
+sequence: 446
 level: "Core"
-keywords: ["Maximum Number of Events II","weighted interval DP","Burst Balloons","Stone Game II","minimax","suffix sum"]
+keywords: ["Maximum Number of Events II","weighted interval DP","Burst Balloons"]
 ---
 
-## Weighted events
+## Weighted interval scheduling
 
 Sort inclusive-day events by start. For each event, binary-search the first later start strictly greater than its end and save that index once. Then a state (event index, picks remaining) chooses between skipping to i + 1 or taking the event and jumping to its compatible successor.
 
@@ -39,9 +39,9 @@ def best_event_value(events, k):
 
 For `[(1, 2, 4), (2, 3, 8), (3, 4, 5)]` with k = 2, the answer is 9. Re-scanning the suffix inside every memo state can cost O(n²k). Precomputation reduces the bound to O(n log(n + 1) + nk) time and O(n) extra space with rolling rows.
 
-## Choose the last action or let the opponent choose
+## Burst Balloons: choose the last balloon
 
-In Burst Balloons, fix which balloon bursts **last** inside an open interval. Its two surviving neighbors are the interval boundaries, so the left and right subproblems are independent. Enumerating each split gives O(n³) time and O(n²) space.
+In Burst Balloons, fix which balloon bursts **last** inside an open interval. Its 2 surviving neighbors are the interval boundaries, so the left and right subproblems are independent. Enumerating each split gives O(n³) time and O(n²) space.
 
 ```python
 def burst_balloons(values):
@@ -62,27 +62,4 @@ def burst_balloons(values):
 
 `burst_balloons([3, 1, 5, 8])` returns 167. The base case is an open interval with no internal balloon. Increasing width ensures both subintervals are ready.
 
-### Stone Game II
-
-```python
-def stone_game_ii(piles):
-    """Pile sizes are positive."""
-    n = len(piles)
-    suffix = [0] * (n + 1)
-    for i in range(n - 1, -1, -1):
-        suffix[i] = suffix[i + 1] + piles[i]
-    memo = {}
-
-    def share(i, m):
-        if i + 2 * m >= n:
-            return suffix[i]
-        state = (i, m)
-        if state not in memo:
-            opponent = min(share(i + take, max(m, take)) for take in range(1, 2 * m + 1))
-            memo[state] = suffix[i] - opponent
-        return memo[state]
-
-    return share(0, 1)
-```
-
-`[2, 7, 9, 4, 4]` gives 10. A call returns the best share for whoever moves next. The players divide a fixed remaining suffix, so maximizing the current share minimizes the opponent's share. There are O(n²) states and O(n) transitions per state, for O(n³) time and O(n²) space including the memo.
+When the next choice belongs to an opponent, see [Stone Game II]({{ '/dsa/dynamic-programming/stone-game-ii/' | relative_url }}).

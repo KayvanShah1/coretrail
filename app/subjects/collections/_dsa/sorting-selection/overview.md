@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Before sorting, decide whether the output needs every item in order, one rank, or streamed candidates. A stable ordering can also be part of a later algorithm's proof.
+Need the whole order, a single rank, or the next item from sorted streams? Check whether tied keys must keep their order.
 
 | Problem signal | Template to try |
 |---|---|

@@ -60,3 +60,5 @@ def kth_in_sorted_rows(rows, k):
 ```
 
 This costs O(R + k log(R + 1)) time and O(R) space. Small k can favor the heap, and the staircase method requires sorted columns as well as sorted rows.
+
+For an output that visits or reorders cells, use [matrix traversal and rotation]({{ '/dsa/sequences/matrix-boundaries/' | relative_url }}).

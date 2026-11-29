@@ -11,7 +11,7 @@ interview_queries: ["binary search on an infinite interval","binary search with 
 
 ## Find a bracket first
 
-An unknown upper bound and a real-valued answer pose two different decisions. Doubling discovers a feasible bound. The answer's domain determines when to stop searching inside the bracket.
+Unknown upper bound? Double until you find a feasible value or reach the cap. For integers, stop when 1 candidate remains. For real values, stop at the height or coordinate tolerance.
 
 ```python
 def first_true_unknown_int(ok):

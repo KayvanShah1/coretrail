@@ -64,6 +64,11 @@ const dsaRoutes = [
   '/dsa/greedy-intervals/overlap-counting/',
   '/dsa/greedy-intervals/interval-subtraction/',
   '/dsa/trees/element-symbol-segmentation/',
+  '/dsa/trees/prefix-tries/',
+  '/dsa/python/sessionization/',
+  '/dsa/sequences/next-permutation/',
+  '/dsa/dynamic-programming/stock-trade-reconstruction/',
+  '/dsa/dynamic-programming/stone-game-ii/',
 ];
 for (const route of dsaRoutes) {
   assert.ok(

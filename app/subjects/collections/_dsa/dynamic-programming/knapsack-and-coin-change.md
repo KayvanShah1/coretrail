@@ -8,7 +8,16 @@ level: "Core"
 keywords: ["Coin Change II","0/1 knapsack","unbounded knapsack","subset sum","Partition Equal Subset Sum"]
 ---
 
-Coin Change II branches on the current denomination. Skip advances i. Take leaves i unchanged and reduces the amount. Memoization addresses repeated states. Bottom-up code makes combinations canonical with a coin-first loop.
+| Goal | Loop order |
+|---|---|
+| Count combinations with reusable coins | Coin first, subtotal upward |
+| Count ordered sequences | Subtotal first, try each last coin |
+| Fewest reusable coins | Subtotal first, minimize over last coins |
+| Reach a target with each item used at most once | Item first, subtotal downward |
+
+## Coin Change II: count combinations
+
+Coin loop first. `1 + 2` and `2 + 1` count once. Scan subtotals upward to reuse the coin.
 
 ```python
 def coin_combinations(coins, amount):
@@ -18,8 +27,17 @@ def coin_combinations(coins, amount):
         for subtotal in range(coin, amount + 1):
             ways[subtotal] += ways[subtotal - coin]
     return ways[amount]
+```
 
+`coin_combinations([1, 2, 5], 5)` returns `4`. With `[1, 2]` and target `3` there are 2 combinations and 3 ordered sequences. For ordered sequences, subtotal first lets each coin be the last step.
 
+To recall the top-down version, memoize `(coin_index, remaining)`. Skipping advances the index. Taking reduces the amount and keeps the same index. With `n` coins and amount `A`, this uses up to `O(nA)` memo states for positive `A`, plus stack depth `O(n + A / min_coin)`.
+
+## Minimum coins
+
+Try each coin as the last step. Return `-1` when the amount is unreachable.
+
+```python
 def fewest_coins(coins, amount):
     unreachable = amount + 1
     best = [0] + [unreachable] * amount
@@ -28,8 +46,13 @@ def fewest_coins(coins, amount):
             if coin <= subtotal:
                 best[subtotal] = min(best[subtotal], best[subtotal - coin] + 1)
     return -1 if best[amount] == unreachable else best[amount]
+```
 
+## 0/1 subset sum
 
+Scan downward so an item cannot feed its own update. `subset_total([2], 4)` is `False`. For equal partition, reject an odd total and target half of an even total.
+
+```python
 def subset_total(values, target):
     """Nonnegative values; each index is available once."""
     possible = [True] + [False] * target
@@ -39,6 +62,4 @@ def subset_total(values, target):
     return possible[target]
 ```
 
-`coin_combinations([1, 2, 5], 5)` returns 4. Counting ordered sequences uses subtotal-first iteration, considering each coin as a last step. For `[1, 2]` and total 3 there are 2 combinations and 3 ordered sequences. In a 0/1 problem, descending capacity prevents a single index from feeding its own update. Thus `subset_total([2], 4)` is false. For equal partition, reject an odd total and call subset sum on half of an even total.
-
-For n denominations or items and target A, complexity is O(nA + n + A) time and O(A + 1) extra space. A recursive coin memo uses O(nA) states plus recursion depth, which can reach O(n + A/min_coin).
+**Time** `O(nA + n + A)` for these scans, with `n` items or denominations and target `A`. **Auxiliary space** `O(A + 1)`.

@@ -1,12 +1,16 @@
 ---
 title: "Arithmetic & geometry"
-description: "Use Euclid, exponentiation, and matrix coordinate invariants."
+description: "Use remainders, repeated squaring, and exact coordinate comparisons."
 chapter: "math-bits-strings"
 order: 1
 sequence: 471
 level: "Core"
-keywords: ["Euclidean algorithm","GCD","Pow(x, n)","Rotate Image","geometry","Detect Squares"]
+keywords: ["Euclidean algorithm","GCD","Pow(x, n)","geometry","Detect Squares"]
 ---
+
+## Greatest common divisor
+
+Replacing `(a, b)` with `(b, a % b)` keeps the common divisors.
 
 ```python
 def gcd_euclid(a, b):
@@ -14,8 +18,15 @@ def gcd_euclid(a, b):
     while b:
         a, b = b, a % b
     return a
+```
 
+`gcd_euclid(54, 24)` returns `6`. The number of divisions grows logarithmically with the smaller positive operand.
 
+## Fast exponentiation by squaring
+
+Consume one bit of the exponent per iteration. For a negative exponent, invert the nonzero base first.
+
+```python
 def fast_power(base, exponent):
     if exponent < 0:
         base, exponent = 1 / base, -exponent
@@ -26,18 +37,12 @@ def fast_power(base, exponent):
         base *= base
         exponent //= 2
     return product
-
-
-def rotate_clockwise(square):
-    """Rotate a square list of independent rows in place."""
-    n = len(square)
-    for r in range(n):
-        for c in range(r + 1, n):
-            square[r][c], square[c][r] = square[c][r], square[r][c]
-    for row in square:
-        row.reverse()
 ```
 
-`gcd_euclid(54, 24)` returns 6. Remainders preserve common divisors and give logarithmically many divisions. Binary exponentiation takes O(log(abs(exponent) + 1)) multiplications and O(1) extra variables. `fast_power(2, -3)` gives 0.125. A negative exponent requires a nonzero base. For modular exponentiation, reduce the product and base after each multiplication.
+`fast_power(2, -3)` returns `0.125`. **Work** `O(log(|exponent| + 1))` multiplications. **Auxiliary space** `O(1)` variables. For modular exponentiation, reduce the product and base after every multiplication.
 
-Rotation maps (r, c) to (c, n − 1 − r). Transpose followed by row reversal implements that mapping in O(n²) time and O(1) space. For collinearity use cross multiplication instead of comparing floating-point slopes, and for axis-aligned squares find diagonal points at equal nonzero x and y offsets, then check the other corners.
+## Collinearity and axis-aligned squares
+
+For collinearity use cross multiplication instead of comparing floating-point slopes, and for axis-aligned squares find diagonal points at equal nonzero x and y offsets, then check the other corners.
+
+For an in-place rotation, see [matrix traversal and rotation]({{ '/dsa/sequences/matrix-boundaries/' | relative_url }}).

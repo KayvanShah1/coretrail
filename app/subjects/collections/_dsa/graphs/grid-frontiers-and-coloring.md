@@ -8,7 +8,7 @@ level: "Core"
 keywords: ["bipartite graph","Rotting Oranges","multi-source BFS","bidirectional BFS","Clone Graph"]
 ---
 
-Seed all origins at depth zero when each cell needs the distance to its nearest origin. For a grid, flatten (row, column) to an index or generate neighbors directly. The time and space on an R × C four-neighbor grid are O(RC). Rotting Oranges uses this pattern with the initially rotten cells as sources and tests whether every fresh cell was reached.
+Seed all origins at depth 0 when each cell needs the distance to its nearest origin. For a grid, flatten (row, column) to an index or generate neighbors directly. The time and space on an `R × C` grid with up to 4 neighbors per cell are O(RC). Rotting Oranges uses this pattern with the initially rotten cells as sources and tests whether every fresh cell was reached.
 
 For a two-coloring problem, BFS propagates the opposite color across every edge. Restart from every unseen component so an odd cycle outside the first component still fails.
 

@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-The update contract determines what to precompute. Static sums use a prefix table. Interleaved point updates and queries need summaries that can be repaired locally.
+Fixed array and range sums? Prefix sums. Point updates between sum queries? Fenwick tree. Need an ordered summary, such as the longest run? Segment tree.
 
 | Problem signal | Template to try |
 |---|---|
@@ -16,7 +16,7 @@ The update contract determines what to precompute. Static sums use a prefix tabl
 | All range additions before final output | Difference array |
 | Point additions and prefix sums | Fenwick tree |
 | Custom summaries and point replacement | Segment tree |
-| Static idempotent min/max | Sparse table |
+| Unchanging array, range minimum or maximum | Sparse table |
 
 ## In this chapter
 

@@ -8,15 +8,30 @@ level: "Intermediate"
 keywords: ["equal area cut","continuous binary search","bisection tolerance","Separate Squares","sweep interpolation"]
 interview_queries: ["how do I divide square area in half","find the lowest balancing height"]
 references: [{"title":"LeetCode Separate Squares I","url":"https://leetcode.com/problems/separate-squares-i/"},{"title":"LeetCode Separate Squares II","url":"https://leetcode.com/problems/separate-squares-ii/"}]
+mermaid: true
 ---
 
-A bakery stacks square layers at different heights. Each layer is described by its bottom height and side length. A cut should leave half of the combined area below it. Each layer contributes its own area, including portions that overlap another layer. If several heights balance the area, return the lowest. The input is nonempty, and sides are positive. Heights may be negative.
+Count each square’s area, including any overlap. Return the lowest height with half the total area below it. The input is nonempty, with positive sides and possibly negative heights.
 
-At height y, a square with bottom b and side s contributes `s * min(s, max(0, y - b))` below the cut. The total below is continuous and nondecreasing, so `2 * area_below(y) >= total` gives a first-true boundary. Exact equality may hold throughout a gap between squares.
+| Squares `(bottom, side)` | Heights that balance | Return |
+|---|---|---|
+| `[(0, 2), (4, 2)]` | `[2, 4]` | `2` |
+
+{% capture diagram_code %}
+flowchart LR
+accTitle: Equal-area plateau
+A["0 ≤ y ≤ 2: area rises 0 to 4"] --> B["2 ≤ y ≤ 4: area stays 4"] --> C["4 ≤ y ≤ 6: area rises 4 to 8"]
+{% endcapture %}
+{% capture diagram_fallback %}
+The square at heights 0 to 2 adds 4 units of area. No square crosses the gap from 2 to 4, so the area below stays at half the total. The lowest balancing height is 2.
+{% endcapture %}
+{% include diagram.html title="Area below the cut is flat in the gap" code=diagram_code fallback=diagram_fallback caption=true %}
+
+At height `y`, a square with bottom `b` and side `s` contributes `s * min(s, max(0, y - b))`. The sum never decreases, so search for the first height where `2 * area_below(y) >= total`.
 
 ## Bisection within a tolerance
 
-Keep the lower bound below the target and the upper bound at or above it. When a midpoint balances the area, keep searching to its left. Use an error tolerance in the **height**, and stop if floating-point rounding makes the midpoint equal an endpoint.
+Keep the low bound below the target and the high bound feasible. On equality, move the right bound leftward. Stop when the height bracket fits the tolerance or the midpoint rounds to an endpoint.
 
 ```python
 from math import isfinite
@@ -46,11 +61,11 @@ def equal_area_cut_bisect(squares, eps=1e-7):
     return origin + hi
 ```
 
-For `[(0, 2), (4, 2)]`, every height from 2 to 4 works, so the answer is 2. For `[(0, 2), (3, 1)]`, half the total is 2.5. Inside the first square the area below is `2 * y`, so the cut is at 1.25. Shifting the origin improves the comparison when coordinates have a large shared offset. A floating-point result can still round when translated back. Use an exact representation when the requested precision is below the spacing of representable heights.
+For `[(0, 2), (3, 1)]`, half the total is 2.5. Inside the first square the area below is `2 * y`, so the cut is at 1.25. Shifting the origin improves the comparison when coordinates have a large shared offset. A floating-point result can still round when translated back. Use an exact representation when the requested precision is below the spacing of representable heights.
 
 If the starting width W exceeds eps, there are O(log(W / eps)) checks. Including setup, time is O(n · (1 + log(1 + W / eps))) and auxiliary space is O(1). For the stopping rule and an initially unknown upper bound, see [unknown bounds and precision]({{ '/dsa/search/unknown-bounds-and-precision/' | relative_url }}).
 
-## Follow-up: remove coordinate range from the runtime
+## Exact edge sweep
 
 Between consecutive square edges, the sum of active side lengths is constant. Area increases by that width times the height change. Sort the edge heights, sweep to the first band that reaches half, and interpolate inside it. With integer input the fractional height can be returned exactly.
 

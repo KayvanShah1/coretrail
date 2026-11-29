@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-A recursive call can explore choices, split independent intervals, or return a summary. Decide what the call owns and whether another path can reach the same state.
+Decide what a call returns and what it can change. If different paths reach the same state with the same future choices, save its result.
 
 | Problem signal | Template to try |
 |---|---|
@@ -24,3 +24,5 @@ A recursive call can explore choices, split independent intervals, or return a s
 <li><a href="{{ '/dsa/recursive-search/combinations-and-boards/' | relative_url }}">Combination sums &amp; grid backtracking</a><span>Prune impossible choices and restore path-local marks.</span></li>
 <li><a href="{{ '/dsa/recursive-search/return-values-and-partitions/' | relative_url }}">Return-value DFS &amp; palindrome partitions</a><span>Reuse suffix results and test substrings without repeated scans.</span></li>
 </ul>
+
+For divide and conquer, [merge sort and inversion counting]({{ '/dsa/sorting-selection/merge-and-inversions/' | relative_url }}) show the split, the base case, and what the merge adds.

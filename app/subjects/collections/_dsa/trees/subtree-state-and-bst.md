@@ -8,9 +8,9 @@ level: "Core"
 keywords: ["diameter of binary tree","lowest common ancestor","validate BST","maximum path sum"]
 ---
 
-## Return one branch, compare two
+## Tree diameter in edges
 
-A diameter may pass through a node and use both child heights. Its parent can extend only one of those branches. Here diameter is measured in edges.
+Compare the path through both children. Return only the longer branch to the parent, which can extend just 1 side.
 
 ```python
 def diameter(root):
@@ -26,8 +26,15 @@ def diameter(root):
 
     height(root)
     return longest
+```
 
+**Time** `O(n)`. **Auxiliary space** `O(h)` for tree height `h`. For maximum path sum, add both profitable child branches to the candidate and return only the better branch.
 
+## Lowest common ancestor
+
+The lowest common ancestor (LCA) is the split point when both sides report a target. A target that is itself an ancestor is returned at its own call.
+
+```python
 def lowest_common_ancestor(root, first, second):
     """Both target nodes are present; compare identity."""
     if root is None or root is first or root is second:
@@ -39,7 +46,11 @@ def lowest_common_ancestor(root, first, second):
     return left if left is not None else right
 ```
 
-Both are O(n) time and O(h) stack space for height h. The lowest common ancestor (LCA) is the split point when calls from both sides report a target. A target that is itself an ancestor is returned at its own call. In a binary search tree (BST), compare the two values with the current node to choose just one side until they split. That version takes O(h) time and O(1) space iteratively.
+**Time** `O(n)`. **Auxiliary space** `O(h)`. In a binary search tree (BST), compare both values with the current node and follow the same side until they split. The iterative search takes `O(h)` time and `O(1)` space.
+
+## Validate a strict binary search tree
+
+Carry ancestor bounds down the tree. Comparing only with the parent misses deep violations.
 
 ```python
 def is_strict_bst(root):
@@ -58,4 +69,4 @@ def is_strict_bst(root):
     return True
 ```
 
-A value 4 anywhere below the left node of root 3 violates the ancestor bound, even if its immediate parent is smaller than 4. This check visits O(n) nodes with O(h) auxiliary space. For maximum path sum, the same diameter pattern compares both profitable child branches while returning only the better single branch.
+A value 4 anywhere below the left node of root 3 violates the ancestor bound, even if its immediate parent is smaller than 4. This check visits O(n) nodes with O(h) auxiliary space.

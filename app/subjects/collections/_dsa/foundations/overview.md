@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-A solution starts with a contract. Decide which outputs count, whether the input may change, and what should happen when several answers qualify. Those choices determine whether a scan, a search, or a reconstruction is necessary.
+Do you return a score, indices, or every result? Decide what counts, how ties work, and whether you can change the input.
 
 | Before coding, ask | What it changes |
 |---|---|

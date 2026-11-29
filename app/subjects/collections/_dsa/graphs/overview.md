@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Model vertices as the states whose future behavior you need to describe. A vertex can be a city, a grid cell, or a pair such as (city, edges used). Define what one edge represents before selecting the traversal.
+Name a vertex and an edge before picking the traversal. If reaching a city with more edges left changes what you can do next, use `(city, edges_used)`.
 
 | Question | Technique |
 |---|---|

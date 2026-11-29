@@ -16,6 +16,10 @@ keywords: ["Daily Temperatures","monotonic stack","sliding window maximum","Min 
 | Next greater value | Indices still waiting for a larger element |
 | Largest value in a moving window | Candidate indices in decreasing value order |
 
+## Next warmer day with a monotonic stack
+
+Return the number of days to wait at each index. Use `0` when no warmer day follows. Equal temperatures stay on the stack.
+
 ```python
 def next_warmer_days(temperatures):
     waits = [0] * len(temperatures)
@@ -28,7 +32,11 @@ def next_warmer_days(temperatures):
     return waits
 ```
 
-For `[70, 70, 73, 71]`, the result is `[2, 1, 0, 0]`. Equal temperatures remain pending. Every index enters and leaves once, giving O(n) time and O(n) extra space.
+For `[70, 70, 73, 71]`, the result is `[2, 1, 0, 0]`. Every index enters and leaves once, giving O(n) time and O(n) extra space.
+
+## Sliding-window maximum with a monotonic deque
+
+Return the largest value in each window. Keep the newer index when 2 values tie. It expires later.
 
 ```python
 from collections import deque
@@ -50,4 +58,4 @@ def sliding_maximum(values, width):
     return result
 ```
 
-For `[4, 2, 4, 1]` and width 2, the maxima are `[4, 4, 4]`. A newer equal value dominates the older one because it expires later. Time is O(n), space O(width) beyond output. For a histogram area, a monotonic stack instead resolves the span of each bar at the first smaller height.
+For `[4, 2, 4, 1]` and width 2, the maxima are `[4, 4, 4]`. Time is O(n), space O(width) beyond output. For a histogram area, a monotonic stack instead resolves the span of each bar at the first smaller height.

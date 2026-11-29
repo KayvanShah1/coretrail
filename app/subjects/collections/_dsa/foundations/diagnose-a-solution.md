@@ -36,3 +36,5 @@ The reference returns 2 for target 2. Its running inner sum keeps it at O(n²) t
 | Recursion error | Depth on a long chain or skewed tree, then the explicit-stack behavior |
 
 Once an implementation passes the same cases as the reference, use a worst-shape example to check the claimed bound. For a queue, count how many times each state enters it. For binary search, count calls to the predicate and the work per call.
+
+Try the [diagnosis labs]({{ '/dsa/diagnosis/overview/' | relative_url }}) for repeated work, lost state, and hidden space.

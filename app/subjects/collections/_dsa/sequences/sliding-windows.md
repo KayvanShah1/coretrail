@@ -43,3 +43,31 @@ def longest_unique(text):
 ```
 
 This takes expected O(n) time and O(u) space for u distinct characters. In the frequency-map version, each index enters once and leaves at most once. When shrinking has no predictable effect on the target, as with exact sums over signed values, [prefix frequencies]({{ '/dsa/sequences/prefix-sums/' | relative_url }}) provide a different invariant.
+
+## Exactly k distinct: subtract 2 at-most counts
+{: #exactly-k-distinct}
+
+For a fixed right edge, once the window has at most `k` distinct values, every suffix of that window also qualifies. Add its number of left endpoints. Exactly k is the count at most k minus the count at most k − 1.
+
+```python
+def exactly_k_distinct(values, k):
+    def at_most(limit):
+        if limit < 0:
+            return 0
+        counts = {}
+        left = total = 0
+        for right, value in enumerate(values):
+            counts[value] = counts.get(value, 0) + 1
+            while len(counts) > limit:
+                removed = values[left]
+                counts[removed] -= 1
+                if counts[removed] == 0:
+                    del counts[removed]
+                left += 1
+            total += right - left + 1
+        return total
+
+    return at_most(k) - at_most(k - 1)
+```
+
+`exactly_k_distinct([1, 2, 1, 2, 3], 2)` is 7. Both pointers advance at most n times per scan, giving expected O(n) time. Each map holds at most k + 1 distinct values at once for nonnegative k, bounded by O(n) space. For the longest subarray with each value appearing at most k times, shrink only when the incoming value exceeds its limit.

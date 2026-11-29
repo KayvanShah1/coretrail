@@ -17,8 +17,13 @@ from collections import deque
 class TreeNode:
     def __init__(self, value, left=None, right=None):
         self.value, self.left, self.right = value, left, right
+```
 
+## Inorder: left, node, right
 
+Push the left chain. After processing each node, start again at its right child. Inorder visits a strict binary search tree in ascending order.
+
+```python
 def inorder(root):
     result, stack = [], []
     while stack or root:
@@ -29,8 +34,15 @@ def inorder(root):
         result.append(root.value)
         root = root.right
     return result
+```
 
+Root `2` with children `1` and `3` gives `[1, 2, 3]`. **Time** `O(n)`. **Auxiliary space** `O(h)` for tree height `h`.
 
+## Level order: one queue batch per depth
+
+Read the queue length before adding children. That batch belongs to the current depth.
+
+```python
 def tree_levels(root):
     if root is None:
         return []
@@ -48,4 +60,8 @@ def tree_levels(root):
     return result
 ```
 
-For root 2 with children 1 and 3, inorder gives `[1, 2, 3]` and level order `[[2], [1, 3]]`. Both take O(n) time. DFS uses O(height) auxiliary space and BFS O(maximum width) beyond output. For iterative preorder, push right before left. For iterative postorder, mark an entry as expanded and process it when it reappears after its children. Inorder over a valid strict binary search tree yields ascending values.
+The same tree gives `[[2], [1, 3]]`. **Time** `O(n)`. **Auxiliary space** `O(w)` for maximum width `w`.
+
+## Preorder and postorder
+
+For iterative preorder, push right before left. For iterative postorder, mark an entry as expanded and process it when it reappears after its children.

@@ -10,12 +10,12 @@ const cases = [
   {
     name: 'dsa-handbook',
     route: '/coretrail/dsa/',
-    text: 'Choose a learning path',
+    text: 'Quick revision',
   },
   {
     name: 'dsa-pattern-spotter',
     route: '/coretrail/dsa/practice/pattern-spotter/',
-    text: 'Spot the constraint',
+    text: 'Check the pattern',
   },
   {
     name: 'dsa-complexity',
@@ -28,6 +28,36 @@ const cases = [
     text: 'Dijkstra',
   },
   {
+    name: 'dsa-all-shortest-paths',
+    route: '/coretrail/dsa/graphs/all-shortest-paths/',
+    text: 'Both parents reach the target',
+  },
+  {
+    name: 'dsa-area-cut',
+    route: '/coretrail/dsa/search/equal-area-cut/',
+    text: 'Area below the cut is flat in the gap',
+  },
+  {
+    name: 'dsa-interval-overlap',
+    route: '/coretrail/dsa/greedy-intervals/overlap-counting/',
+    text: 'What is still active at time 3?',
+  },
+  {
+    name: 'dsa-segment-tree',
+    route: '/coretrail/dsa/range-queries/segment-tree-runs/',
+    text: 'Merging the longest equal-character run',
+  },
+  {
+    name: 'dsa-element-symbols',
+    route: '/coretrail/dsa/trees/element-symbol-segmentation/',
+    text: 'Two ways to spell cone',
+  },
+  {
+    name: 'dsa-problem-index',
+    route: '/coretrail/dsa/practice/problem-index/',
+    text: 'Intervals & sweeps',
+  },
+  {
     name: 'dsa-coverage-map',
     route: '/coretrail/dsa/practice/coverage-map/',
     text: 'Practical Python and advanced revision',
@@ -35,6 +65,11 @@ const cases = [
   {
     name: 'dsa-interval-dp',
     route: '/coretrail/dsa/dynamic-programming/interval-and-game-dp/',
+    text: 'Burst Balloons',
+  },
+  {
+    name: 'dsa-stone-game',
+    route: '/coretrail/dsa/dynamic-programming/stone-game-ii/',
     text: 'Stone Game II',
   },
   {
@@ -641,7 +676,7 @@ try {
       if (test.name === 'dsa-pattern-spotter') {
         const drills = page.locator('main article.prose details');
         if ((await drills.count()) !== 8) {
-          errors.push('Expected eight Pattern Spotter reveal panels');
+          errors.push('Expected 8 Pattern Spotter reveal panels');
         } else {
           const reveal = drills.first().locator('summary');
           const answer = drills.first().locator('strong').first();
@@ -649,6 +684,16 @@ try {
           await reveal.click();
           if (!(await answer.isVisible())) errors.push('Pattern Spotter answer did not open');
           await reveal.click();
+        }
+      }
+      if (test.name === 'dsa-problem-index') {
+        await page.locator('.practice-filter[data-field="topic"]').selectOption('intervals');
+        const items = page.locator('.practice-item:visible');
+        if (
+          (await items.count()) !== 3 ||
+          (await items.locator('a[href*="greedy-intervals"]').count()) !== 3
+        ) {
+          errors.push('Expected 3 interval and sweep exercises');
         }
       }
       if (test.name === 'dsa-complexity') {

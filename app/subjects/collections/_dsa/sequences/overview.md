@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Sequence problems often differ by what must survive from earlier positions. A frequency map stores relevant history. A sliding window maintains a contiguous candidate. A prefix table stores cumulative state, and its differences recover ranges.
+Sequence problems often differ by what must survive from earlier positions. Use a frequency map for counts, a window for a candidate block, or prefix sums for a range you can recover by subtraction.
 
 ## Decision reference
 
@@ -27,6 +27,7 @@ Sequence problems often differ by what must survive from earlier positions. A fr
 <li><a href="{{ '/dsa/sequences/hashing-and-runs/' | relative_url }}">Hashing, frequencies &amp; runs</a><span>Choose the summary from the scope of the count.</span></li>
 <li><a href="{{ '/dsa/sequences/two-pointers/' | relative_url }}">Two pointers &amp; sorted elimination</a><span>Discard one side safely and skip duplicates.</span></li>
 <li><a href="{{ '/dsa/sequences/sliding-windows/' | relative_url }}">Fixed &amp; variable sliding windows</a><span>Maintain a contiguous candidate and derive the linear bound.</span></li>
-<li><a href="{{ '/dsa/sequences/prefix-sums/' | relative_url }}">Prefix sums &amp; exact-sum counting</a><span>Use prefix differences when negative values break a window.</span></li>
-<li><a href="{{ '/dsa/sequences/matrix-boundaries/' | relative_url }}">Matrix boundaries &amp; spiral traversal</a><span>Trace one side at a time and handle thin rectangles.</span></li>
+<li><a href="{{ '/dsa/sequences/prefix-sums/' | relative_url }}">Prefix sums, frequencies &amp; products</a><span>Count exact sums or multiply a prefix and suffix.</span></li>
+<li><a href="{{ '/dsa/sequences/matrix-boundaries/' | relative_url }}">Matrix traversal &amp; rotation</a><span>Shrink spiral boundaries or rotate with a transpose and row reversal.</span></li>
+<li><a href="{{ '/dsa/sequences/next-permutation/' | relative_url }}">Next permutation</a><span>Find the pivot, swap, and reverse the suffix.</span></li>
 </ul>

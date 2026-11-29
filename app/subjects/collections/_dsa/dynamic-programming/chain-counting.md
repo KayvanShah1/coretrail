@@ -2,8 +2,8 @@
 title: "Conflict chains & subset counts"
 description: "Compress subset state when weighted choices form independent chains."
 chapter: "dynamic-programming"
-order: 6
-sequence: 446
+order: 8
+sequence: 448
 level: "Advanced"
 keywords: ["Beautiful Subsets","chain DP","remainder groups","no bitmask"]
 ---

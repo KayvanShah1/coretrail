@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Write what one state means before optimizing its storage. Two histories may share a state when they leave the same valid choices and future costs.
+What does the state return? Histories can share a state when they leave the same choices and future costs.
 
 | Problem signal | Template to try |
 |---|---|
@@ -23,8 +23,10 @@ Write what one state means before optimizing its storage. Two histories may shar
 <ul class="topic-list">
 <li><a href="{{ '/dsa/dynamic-programming/state-and-rolling-storage/' | relative_url }}">One-dimensional states &amp; rolling storage</a><span>Turn the recurrence into an evaluation order.</span></li>
 <li><a href="{{ '/dsa/dynamic-programming/knapsack-and-coin-change/' | relative_url }}">Knapsack, Coin Change &amp; loop order</a><span>Separate minimum cost, combinations, permutations, and single-use items.</span></li>
-<li><a href="{{ '/dsa/dynamic-programming/grid-and-sequence-dp/' | relative_url }}">Grid &amp; sequence DP</a><span>Build two-dimensional prefix states and roll one row.</span></li>
-<li><a href="{{ '/dsa/dynamic-programming/lis-and-stock-trades/' | relative_url }}">LIS &amp; stock trade reconstruction</a><span>Explain binary-search tails and return concrete trade indices.</span></li>
-<li><a href="{{ '/dsa/dynamic-programming/interval-and-game-dp/' | relative_url }}">Interval scheduling, Burst Balloons &amp; games</a><span>Precompute compatible states, choose a last action, or subtract an opponent's share.</span></li>
+<li><a href="{{ '/dsa/dynamic-programming/grid-and-sequence-dp/' | relative_url }}">Grid &amp; sequence dynamic programming</a><span>Keep the previous diagonal or scan target prefixes backward.</span></li>
+<li><a href="{{ '/dsa/dynamic-programming/lis-and-stock-trades/' | relative_url }}">Longest increasing subsequence</a><span>Replace the first tail at least as large as the next value.</span></li>
+<li><a href="{{ '/dsa/dynamic-programming/stock-trade-reconstruction/' | relative_url }}">Reconstruct 2 stock trades</a><span>Keep buy and sell indices on each side of a split.</span></li>
+<li><a href="{{ '/dsa/dynamic-programming/interval-and-game-dp/' | relative_url }}">Weighted interval scheduling &amp; Burst Balloons</a><span>Precompute the next start, or split on the last balloon.</span></li>
+<li><a href="{{ '/dsa/dynamic-programming/stone-game-ii/' | relative_url }}">Stone Game II</a><span>Subtract the opponent’s best share from the remaining total.</span></li>
 <li><a href="{{ '/dsa/dynamic-programming/chain-counting/' | relative_url }}">Conflict chains &amp; subset counts</a><span>Replace an exponential chosen-set state with independent weighted chains.</span></li>
 </ul>

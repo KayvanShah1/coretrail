@@ -8,15 +8,20 @@ level: "Core"
 keywords: ["reverse linked list","merge linked lists","Floyd cycle detection","reorder list"]
 ---
 
-The snippets use singly linked `ListNode` objects. Reversal and merge reuse the existing nodes. With acyclic inputs, saving `next` before rewriting the current link prevents losing the unresolved suffix.
+The templates share this singly linked node. Reverse and merge reuse existing nodes.
 
 ```python
 class ListNode:
     def __init__(self, value=0, next_node=None):
         self.value = value
         self.next = next_node
+```
 
+## Reverse an acyclic list
 
+Save `node.next` before changing it. Otherwise the rest of the list is lost.
+
+```python
 def reverse_list(head):
     previous, node = None, head
     while node is not None:
@@ -24,8 +29,15 @@ def reverse_list(head):
         node.next = previous
         previous, node = node, following
     return previous
+```
 
+**Time** `O(n)`. **Auxiliary space** `O(1)`.
 
+## Merge 2 sorted lists
+
+Use a dummy node to handle the first append like every later append. The input lists must be disjoint and acyclic.
+
+```python
 def merge_lists(first, second):
     """Merge two disjoint, ascending acyclic lists in place."""
     dummy = tail = ListNode()
@@ -37,8 +49,15 @@ def merge_lists(first, second):
         tail = tail.next
     tail.next = first if first is not None else second
     return dummy.next
+```
 
+**Time** `O(m + n)`. **Auxiliary space** `O(1)`.
 
+## Find the cycle entry with Floyd’s algorithm
+
+The fast and slow pointers meet inside the cycle. Move a new pointer from the head and the meeting pointer at the same speed. Their distances to the entry match modulo the cycle length.
+
+```python
 def cycle_entry(head):
     slow = fast = head
     while fast is not None and fast.next is not None:
@@ -51,6 +70,8 @@ def cycle_entry(head):
     return None
 ```
 
-Reversal takes O(n) time. Merge takes O(m + n) time. The cycle check takes O(n) over distinct nodes. All use O(1) auxiliary space. The fast and slow runners meet at an offset that is a multiple of the cycle length relative to the prefix distance. Moving a new runner from the head and the meeting runner at the same speed makes both reach the entry together.
+**Time** `O(n)` over distinct nodes. **Auxiliary space** `O(1)`.
 
-To reorder a list from alternating ends, split at the middle, sever the first half, reverse the second, then weave them. To remove the kth from the end, use a dummy head and maintain a gap of k nodes so the trailing pointer ends at the predecessor.
+## Reorder or remove a node
+
+To reorder from alternating ends, split at the middle, sever the first half, reverse the second, then weave them. To remove the kth from the end, use a dummy head and keep a gap of `k` nodes so the trailing pointer stops at the predecessor.

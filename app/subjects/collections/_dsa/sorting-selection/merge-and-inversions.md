@@ -63,3 +63,5 @@ def count_inversions(values):
 ```
 
 `count_inversions([3, 1, 2, 1])` returns 4. Time is O(n log(n + 1)), auxiliary space O(n). For an individual **count of smaller items after each index**, preserve original positions during merge or use [rank compression and a Fenwick tree]({{ '/dsa/range-queries/fenwick/' | relative_url }}).
+
+The split and merge use [divide and conquer]({{ '/dsa/recursive-search/overview/' | relative_url }}). Each recursive call handles a smaller half before the merge counts pairs across the split.

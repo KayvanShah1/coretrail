@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Binary search removes part of a space when one observation rules that part out. On sorted data the comparison comes from values. In an optimization problem it can come from a feasibility check over possible answers.
+Search sorted values by comparison. Search possible answers when a feasibility check changes from false to true and stays true.
 
 | Search situation | What makes the split safe |
 |---|---|
@@ -23,7 +23,7 @@ Binary search removes part of a space when one observation rules that part out. 
 
 <ul class="topic-list">
 <li><a href="{{ '/dsa/search/boundaries/' | relative_url }}">First true, lower bound &amp; upper bound</a><span>Use a consistent interval and a sentinel for missing answers.</span></li>
-<li><a href="{{ '/dsa/search/answer-space/' | relative_url }}">Binary search on the answer</a><span>Prove feasibility is monotone and price each check.</span></li>
+<li><a href="{{ '/dsa/search/answer-space/' | relative_url }}">Binary search on the answer</a><span>Check which way stays feasible and how much each call costs.</span></li>
 <li><a href="{{ '/dsa/search/unknown-bounds-and-precision/' | relative_url }}">Unknown bounds &amp; continuous bisection</a><span>Bracket the boundary, then choose integer termination or real precision.</span></li>
 <li><a href="{{ '/dsa/search/rotated-arrays-and-peaks/' | relative_url }}">Rotated arrays &amp; peaks</a><span>Use one sorted half or a local slope to eliminate candidates.</span></li>
 <li><a href="{{ '/dsa/search/sorted-matrix-selection/' | relative_url }}">Kth value in a sorted matrix</a><span>Compare staircase rank counting with a heap merge.</span></li>

@@ -7,22 +7,35 @@ sequence: 402
 level: "Core"
 keywords: ["Dijkstra","0–1 BFS","zero one BFS","multi-source BFS","heap","weighted shortest path"]
 interview_queries: ["when should I use BFS vs Dijkstra","how does 0-1 BFS work"]
+mermaid: true
 ---
 
-## Order states by the quantity you minimize
+Use breadth-first search (BFS) when every edge costs the same. For weighted paths, choose a frontier by the edge costs.
 
-| Edge costs | Frontier | Next state |
+| Edge costs | Frontier | What goes next |
 |---|---|---|
-| Each step costs 1 | FIFO queue | Earliest discovered state |
-| Each step costs 0 or 1 | Deque | Improvement by 0 goes to the front, by 1 to the back |
-| Arbitrary nonnegative costs | Min-heap | Smallest tentative total cost |
+| 1 per move | First-in, first-out (FIFO) queue | First discovered node |
+| 0 or 1 | Deque | Cost 0 to the front, cost 1 to the back |
+| Nonnegative | Min-heap (Dijkstra) | Smallest live total cost |
 
-Consider S → A with cost 1, S → B with cost 0, and B → A with cost 0. A one-hop route reaches A, but its minimum cost is 0 via B. A plain breadth-first search (BFS) can finalize hop count at discovery. The weighted versions relax distances whenever a cheaper arrival appears.
+{% capture diagram_code %}
+flowchart LR
+accTitle: Weighted detour
+S["S (0)"] -->|1| A["A (1)"]
+S -->|0| B["B (2)"]
+B -->|0| A
+{% endcapture %}
+{% capture diagram_fallback %}
+The direct edge from S to A costs 1. S to B and B to A cost 0 each. The cheapest path to A takes 2 edges and costs 0.
+{% endcapture %}
+{% include diagram.html title="The cheapest route can take more edges" code=diagram_code fallback=diagram_fallback caption=true %}
+
+## Breadth-first search for fewest moves
+
+Mark a node when it enters the queue. Its first distance is final. Seed every source at distance `0` for multi-source search.
 
 ```python
 from collections import deque
-from heapq import heappop, heappush
-from math import inf
 
 
 def bfs_distances(graph, sources):
@@ -35,6 +48,17 @@ def bfs_distances(graph, sources):
                 distance[neighbor] = distance[node] + 1
                 queue.append(neighbor)
     return distance
+```
+
+`bfs_distances([[1, 2], [], [1]], [0])` returns `{0: 0, 1: 1, 2: 1}` when each edge costs 1. **Time** `O(V + E)`. **Auxiliary space** `O(V)`.
+
+## 0–1 BFS with a deque
+
+A cheaper arrival can replace an earlier distance. The deque keeps live costs in the current or next layer.
+
+```python
+from collections import deque
+from math import inf
 
 
 def zero_one_distances(graph, start):
@@ -54,6 +78,17 @@ def zero_one_distances(graph, start):
                 else:
                     queue.append((candidate, neighbor))
     return distance
+```
+
+`zero_one_distances([[(1, 1), (2, 0)], [], [(1, 0)]], 0)` returns `[0, 0, 0]`. Each adjacency entry is `(neighbor, weight)`. **Time** `O(V + E)`. **Auxiliary space** `O(V + E)` for this version with stale entries.
+
+## Dijkstra with a min-heap
+
+Use nonnegative weights. The smallest live heap pop finalizes the distance. Skip old entries after improving a node's cost.
+
+```python
+from heapq import heappop, heappush
+from math import inf
 
 
 def dijkstra(graph, start):
@@ -72,8 +107,8 @@ def dijkstra(graph, start):
     return distance
 ```
 
-The examples use numbered vertices. For arbitrary node objects with no defined ordering, insert a unique counter between the cost and object in heap entries. The 0–1 deque keeps pending live costs in the current layer or the next one. Dijkstra finalizes a vertex when it pops the smallest live cost because appending nonnegative edges cannot produce a smaller route later.
+`dijkstra([[(1, 5), (2, 1)], [], [(1, 1)]], 0)` returns `[0, 2, 1]` on the same graph with weights `5, 1, 1`. **Time** `O(V + E log(E + 1))`. **Auxiliary space** `O(V + E)` for lazy heap entries.
 
-BFS takes O(V + E) time and O(V) auxiliary space. The deque version also takes O(V + E) time and may store repeated entries, giving O(V + E) worst-case space for this implementation. Heap Dijkstra takes O(V + E log(E + 1)) time and O(V + E) space with lazy entries. Count graph construction separately if the edges are generated first.
+For arbitrary node objects, use a keyed distance map and put a unique counter before the node in the heap entry to break ties. Count adjacency construction separately if you build it first.
 
-A heap that selects the next vertex by tentative cost is Dijkstra's frontier. A FIFO queue with a separate heap of candidate answers still expands in FIFO order. When a [stop budget]({{ '/dsa/graphs/expanded-state/' | relative_url }}) affects future moves, retain the budget in the state.
+A heap used only to rank answers leaves a FIFO traversal in FIFO order. If a [stop budget]({{ '/dsa/graphs/expanded-state/' | relative_url }}) changes which edges an arrival can still use, add it to the state.

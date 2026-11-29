@@ -8,7 +8,7 @@ level: "Core"
 keywords: ["sweep line","Meeting Rooms II","minimum workers","interval overlap"]
 ---
 
-With half-open intervals [start, end), a worker finishing at time t is available for another job beginning at t. Group event deltas by time to make this rule explicit. If one logical job spans several records, first derive one interval per job under the problem's contract.
+With half-open `[start, end)`, a worker is free at `end`. Group deltas by time. If a job spans several records, build 1 interval per logical job first.
 
 ```python
 from collections import defaultdict

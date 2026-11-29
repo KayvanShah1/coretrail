@@ -8,18 +8,18 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Solve a representative variant, then change one constraint. The changed input or output should explain the new state, data structure, or proof.
+The pattern changes when the question changes. A stock profit fits in a number. Returning the trades means keeping both buy and sell indices.
 
 | Problem signal | Template to try |
 |---|---|
-| Need indices instead of a score | Retain choices or split reconstruction |
-| Need exactly k distinct items | Count two nested at-most cases |
-| Records may repeat or arrive out of order | Choose identity, ordering, and state retention before aggregating |
+| Need indices with the score | Keep the buy and sell indices of each candidate trade |
+| Need exactly `k` distinct values | At most `k` minus at most `k - 1` |
+| Records repeat or arrive out of order | Group by key and put events in timestamp order before measuring gaps |
 
 ## In this chapter
 
 <ul class="topic-list">
 <li><a href="{{ '/dsa/patterns/switching-techniques/' | relative_url }}">When to switch techniques</a><span>Compare windows, prefix frequencies, greedy choices, and update structures.</span></li>
-<li><a href="{{ '/dsa/patterns/stream-and-event-patterns/' | relative_url }}">Stream &amp; event interview patterns</a><span>Combine sorting, keyed state, and an overlap scan.</span></li>
+<li><a href="{{ '/dsa/patterns/stream-and-event-patterns/' | relative_url }}">Stream &amp; event interview patterns</a><span>Keep the last timestamp, a live count, or the current best item.</span></li>
 <li><a href="{{ '/dsa/patterns/arrays-and-order/' | relative_url }}">Array transformations &amp; successors</a><span>Separate left/right state and change only the suffix that needs to move.</span></li>
 </ul>

@@ -8,38 +8,11 @@ level: "Core"
 keywords: ["Product of Array Except Self","Next Permutation","prefix suffix products","lexicographic successor"]
 ---
 
-Product Except Self can store a prefix product in the returned array and multiply it by a rolling suffix. No division is needed, so zeros behave normally.
+These 2 array problems both scan from the right, with different jobs for the suffix.
 
-```python
-def products_except_self(values):
-    result = [1] * len(values)
-    prefix = 1
-    for i, value in enumerate(values):
-        result[i] = prefix
-        prefix *= value
-    suffix = 1
-    for i in range(len(values) - 1, -1, -1):
-        result[i] *= suffix
-        suffix *= values[i]
-    return result
+| Goal | What the suffix gives you |
+|---|---|
+| [Product of Array Except Self]({{ '/dsa/sequences/prefix-sums/' | relative_url }}#product-of-array-except-self) | The product strictly to the right of each index. Multiply it by the prefix stored at that index. |
+| [Next permutation]({{ '/dsa/sequences/next-permutation/' | relative_url }}) | The descending run where you find the smallest possible successor for the pivot. Reverse the remainder. |
 
-
-def next_permutation(values):
-    pivot = len(values) - 2
-    while pivot >= 0 and values[pivot] >= values[pivot + 1]:
-        pivot -= 1
-    if pivot >= 0:
-        swap = len(values) - 1
-        while values[swap] <= values[pivot]:
-            swap -= 1
-        values[pivot], values[swap] = values[swap], values[pivot]
-    left, right = pivot + 1, len(values) - 1
-    while left < right:
-        values[left], values[right] = values[right], values[left]
-        left += 1
-        right -= 1
-```
-
-`products_except_self([1, 2, 0, 4])` returns `[0, 0, 8, 0]`. The loop writes each entry twice, using O(n) operations and O(1) auxiliary space beyond output. Fixed-width arithmetic is assumed when quoting constant time per multiplication.
-
-For the next permutation, the rightmost ascending pair identifies the smallest prefix change. Choose the rightmost strictly larger value in the descending suffix and reverse the remaining suffix. `[1, 2, 2, 3]` changes to `[1, 2, 3, 2]`. A completely descending input wraps to ascending order. Time is O(n), extra space O(1).
+For maximum product over a **contiguous** subarray, track both ends of the product range in [rolling states]({{ '/dsa/dynamic-programming/state-and-rolling-storage/' | relative_url }}).

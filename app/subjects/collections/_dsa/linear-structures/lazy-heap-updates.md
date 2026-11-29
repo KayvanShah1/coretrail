@@ -8,7 +8,7 @@ level: "Core"
 keywords: ["stock update","mutable priority queue","stale heap entry","lazy deletion"]
 ---
 
-After each inventory update, report the highest current quantity. Treat a zero as removal. Heap entries carry versions so an item removed and restored at the same quantity has a new identity.
+After each inventory update, report the highest current quantity. A quantity of 0 removes the item. Heap entries carry versions so an item removed and restored at the same quantity has a new identity.
 
 ```python
 from heapq import heappop, heappush

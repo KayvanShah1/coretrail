@@ -8,7 +8,7 @@ level: "Chapter overview"
 nav_title: "Overview"
 ---
 
-Reproduce the wrong answer or timeout on a small controlled fixture. Then measure the operation that grows and compare with the predicted bound.
+Start with the smallest failing input. For a timeout, count the operation that grows.
 
 | Problem signal | Template to try |
 |---|---|
@@ -23,3 +23,5 @@ Reproduce the wrong answer or timeout on a small controlled fixture. Then measur
 <li><a href="{{ '/dsa/diagnosis/repeated-work/' | relative_url }}">Lab: locate repeated work</a><span>Measure interval compatibility scans and isolate preprocessing.</span></li>
 <li><a href="{{ '/dsa/diagnosis/state-and-space/' | relative_url }}">Lab: diagnose lost state &amp; hidden space</a><span>Use counterexamples to check visit keys and retained data.</span></li>
 </ul>
+
+Use the [diagnosis guide]({{ '/dsa/foundations/diagnose-a-solution/' | relative_url }}) to choose your first check.
